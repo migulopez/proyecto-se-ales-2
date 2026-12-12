@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="Un laboratorio interactivo para aprender sobre señales y sistemas: experimenta con masas, resortes y amortiguadores.">
+  <title>Oscila. — Laboratorio de señales y sistemas</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../physics.js" defer></script>
+  <script src="../app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-5.1 8.5A2.3 2.3 0 0 0 6.9 21h10.2a2.3 2.3 0 0 0 2-3.5L14 9V3M8 15h8"/><path d="M10 18h.01M14 17h.01"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C9 4.5 5.5 4 3 5v14c2.5-1 6-.5 9 1.5 3-2 6.5-2.5 9-1.5V5c-2.5-1-6-.5-9 1.5Zm0 0v14"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4m.1 3h.01"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5m6 6-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.6 7M3 11V5m0 6h6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-mass" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9m-4-15.7 8 4.5"/></symbol>
+    <symbol id="i-spring" viewBox="0 0 24 24"><path d="M2 12h3l2-5 3 10 4-10 3 10 2-5h3"/></symbol>
+    <symbol id="i-damper" viewBox="0 0 24 24"><path d="M2 12h7m7 0h6M9 7v10m0-8h5v6H9m5-3h2m-2-3v6"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2.5 0 2.5-7 5-7s2.5 14 5 14 2.5-14 5-14 2.5 7 5 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5H6v14h3V5Zm9 0h-3v14h3V5Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m4 3 6 17 3-7 7-3L4 3Zm9 10 5 5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8.2 14.5a6 6 0 1 1 7.6 0c-.8.6-.8 1.5-.8 1.5H9s0-.9-.8-1.5Z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m8-1v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 4v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.8A5.3 5.3 0 0 0 18.8 4a4.9 4.9 0 0 0-.1-3.6s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6 0C6.4 0 5.3.4 5.3.4A4.9 4.9 0 0 0 5.2 4a5.3 5.3 0 0 0-1.4 3.7c0 5.3 3.1 6.5 6.1 6.8a3.4 3.4 0 0 0-.9 2.6V21" transform="translate(1 1) scale(.9)"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#laboratorio">Saltar al laboratorio</a>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+    <a class="brand" href="#laboratorio" aria-label="Oscila, inicio">
+      <span class="brand-mark"><svg class="icon"><use href="#i-activity"/></svg></span>
+      <span class="brand-text">oscila<span>.</span><small>LABORATORIO VIRTUAL</small></span>
+    </a>
+    <div class="sidebar-content">
+      <p class="nav-caption">APRENDE HACIENDO</p>
+      <nav class="main-nav" aria-label="Secciones">
+        <a class="nav-link active" href="#laboratorio" data-nav="laboratorio" aria-current="page"><svg class="icon"><use href="#i-flask"/></svg><span>Laboratorio</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" href="#ecuaciones" data-nav="ecuaciones"><svg class="icon"><use href="#i-book"/></svg><span>Ecuaciones</span></a>
+        <a class="nav-link" href="#historia" data-nav="historia"><svg class="icon"><use href="#i-clock"/></svg><span>Historia</span></a>
+        <button class="nav-link" type="button" data-open-guide><svg class="icon"><use href="#i-help"/></svg><span>Guía rápida</span></button>
+      </nav>
+      <p class="nav-caption topics-caption">EN ESTE MÓDULO</p>
+      <div class="topic-card"><span class="topic-number">01</span><div><strong>Movimiento mecánico</strong><small>Masa · Resorte · Amortiguador</small></div><span class="topic-dot"></span></div>
+      <div class="sidebar-note"><svg class="icon"><use href="#i-bulb"/></svg><p>Las mejores ideas empiezan con un <strong>¿qué pasaría si…?</strong></p></div>
+    </div>
+    <div class="sidebar-footer"><a href="https://github.com/migulopez/proyecto-se-ales-2" target="_blank" rel="noreferrer"><svg class="icon"><use href="#i-github"/></svg><span>Ver repositorio</span><svg class="icon external"><use href="#i-external"/></svg></a><small>HECHO PARA EXPERIMENTAR <span>·</span> v1.0</small></div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="breadcrumb"><button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"/></svg></button><svg class="icon breadcrumb-icon"><use href="#i-grid"/></svg><span>Señales y Sistemas II</span><svg class="icon breadcrumb-chevron"><use href="#i-chevron"/></svg><strong>Laboratorio 01</strong></div>
+      <div class="topbar-actions"><span class="learning-mode"><span></span> Modo aprendizaje</span><button class="help-button" type="button" data-open-guide><svg class="icon"><use href="#i-help"/></svg><span>¿Cómo funciona?</span></button></div>
+    </header>
+
+    <main class="main-content" id="laboratorio">
+      <section class="page-heading" aria-labelledby="page-title">
+        <div><div class="eyebrow"><span></span> LABORATORIO 01 <b> / </b> MECÁNICA <span class="interactive-tag">INTERACTIVO</span></div><h1 id="page-title">Masa, resorte y amortiguador<span>.</span></h1><p>Empuja la masa, cambia los parámetros y descubre cómo se mueve un sistema de segundo orden.</p></div>
+        <button class="button button-secondary reset-all" id="reset-all" type="button" aria-label="Restablecer todo"><svg class="icon"><use href="#i-reset"/></svg><span>Restablecer todo</span></button>
+      </section>
+
+      <section class="metrics" aria-label="Parámetros del sistema">
+        <article class="metric"><div class="metric-icon mass-color"><svg class="icon"><use href="#i-mass"/></svg></div><div class="metric-content"><p>Masa <span>m</span></p><div><strong id="metric-mass">2.0</strong><span>kg</span></div><small>Inercia del sistema</small></div></article>
+        <article class="metric"><div class="metric-icon spring-color"><svg class="icon"><use href="#i-spring"/></svg></div><div class="metric-content"><p>Rigidez total <span>k</span></p><div><strong id="metric-stiffness">20</strong><span>N/m</span></div><small id="metric-springs">1 resorte en paralelo</small></div></article>
+        <article class="metric"><div class="metric-icon damper-color"><svg class="icon"><use href="#i-damper"/></svg></div><div class="metric-content"><p>Amortiguamiento <span>c</span></p><div><strong id="metric-damping">1.2</strong><span>N·s/m</span></div><small id="metric-dampers">1 amortiguador en paralelo</small></div></article>
+        <article class="metric"><div class="metric-icon frequency-color"><svg class="icon"><use href="#i-wave"/></svg></div><div class="metric-content"><p>Frecuencia natural <span>ωₙ</span></p><div><strong id="metric-frequency">3.16</strong><span>rad/s</span></div><small id="metric-period">Tₙ = 1.99 s</small></div></article>
+      </section>
+
+      <div class="workspace-grid">
+        <div class="visual-column">
+          <section class="panel simulation-panel" aria-labelledby="simulation-title">
+            <div class="panel-heading"><div class="panel-title"><span class="heading-icon"><svg class="icon"><use href="#i-flask"/></svg></span><div><h2 id="simulation-title">El sistema en acción</h2><p>Un pequeño movimiento puede decir mucho.</p></div></div><div class="simulation-tools"><span class="live-status" id="live-status"><i></i><span>En movimiento</span></span><button class="forces-button" id="forces-toggle" type="button" aria-pressed="false" title="Mostrar u ocultar los vectores de fuerza"><svg class="icon"><use href="#i-eye"/></svg><span>Ver fuerzas</span></button></div></div>
+            <div class="scene-wrap">
+              <div class="scene-readout"><span>DESPLAZAMIENTO</span><strong id="scene-displacement">+0.00 <small>m</small></strong></div>
+              <svg id="scene" class="scene" viewBox="50 0 660 260" role="group" aria-label="Masa conectada a una pared por un resorte y un amortiguador en paralelo">
+                <defs>
+                  <pattern id="scene-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 28" fill="none" stroke="#26354b" stroke-width="1" opacity=".35"/></pattern>
+                  <pattern id="wall-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="#34465f" stroke-width="2"/></pattern>
+                  <linearGradient id="mass-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#253d4a"/><stop offset="1" stop-color="#142b35"/></linearGradient>
+                  <linearGradient id="mass-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#65f2ca"/><stop offset="1" stop-color="#299e88"/></linearGradient>
+                  <linearGradient id="spring-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fbdac"/><stop offset="1" stop-color="#72f2ce"/></linearGradient>
+                  <linearGradient id="damper-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e315d"/><stop offset="1" stop-color="#242749"/></linearGradient>
+                  <marker id="arrow-spring" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 6 3 0 6" fill="none" stroke="#68e7c1" stroke-width="1.2"/></marker>
+                  <marker id="arrow-damper" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 6 3 0 6" fill="none" stroke="#a99bff" stroke-width="1.2"/></marker>
+                </defs>
+                <rect x="50" width="660" height="260" fill="url(#scene-grid)"/>
+                <path d="M65 228H704" stroke="#34445b" stroke-width="2"/>
+                <path d="M65 228H704" stroke="#0a101c" stroke-width="7" transform="translate(0 5)"/>
+                <rect x="65" y="83" width="25" height="145" fill="url(#wall-hatch)"/>
+                <path d="M90 83V228" stroke="#566b87" stroke-width="3"/>
+                <path d="M90 106H101M90 204H101" stroke="#566b87" stroke-width="2"/>
+                <text x="66" y="63" class="svg-caption">PARED FIJA</text>
+                <path d="M450 73V250" stroke="#52647e" stroke-width="1.3" stroke-dasharray="4 6" opacity=".75"/>
+                <text x="450" y="253" class="svg-caption equilibrium-caption" text-anchor="middle">x = 0</text>
+                <path id="displacement-line" d="M450 85H450" stroke="#64e7c4" stroke-width="1.3" opacity=".7"/>
+                <path id="displacement-start" d="M450 81V89" stroke="#64e7c4" stroke-width="1.3" opacity=".7"/>
+                <path id="displacement-end" d="M450 81V89" stroke="#64e7c4" stroke-width="1.3" opacity=".7"/>
+                <g id="spring-group" fill="none" stroke="url(#spring-gradient)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M100 127H120l8-13 13 26 13-26 13 26 13-26 13 26 13-26 13 26 13-26 13 26 13-26 13 26 13-26 13 26 13-26 13 26 13-26 13 26 13-26 13 26 8-13h14"/></g>
+                <g id="damper-group" fill="none" stroke="#a99bff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></g>
+                <g id="forces-group" opacity="0" aria-hidden="true"><path id="spring-force" d="M450 98H400" stroke="#68e7c1" stroke-width="2" marker-end="url(#arrow-spring)"/><text id="spring-force-label" x="410" y="88" fill="#68e7c1" class="svg-force">Fₖ</text><path id="damper-force" d="M450 238H400" stroke="#a99bff" stroke-width="2" marker-end="url(#arrow-damper)"/><text id="damper-force-label" x="410" y="253" fill="#a99bff" class="svg-force">F<tspan baseline-shift="sub" font-size="8">c</tspan></text></g>
+                <g id="mass-group" class="mass-group" transform="translate(407 106)" tabindex="0" role="button" aria-label="Arrastra la masa o usa las flechas izquierda y derecha para moverla">
+                  <rect class="mass-halo" x="-7" y="-7" width="100" height="120" rx="18" fill="#60e8c2" opacity="0"/>
+                  <rect x="0" y="0" width="86" height="106" rx="11" fill="url(#mass-fill)" stroke="url(#mass-edge)" stroke-width="2.5"/>
+                  <path d="M11 12h64" stroke="#65efca" stroke-width="1" opacity=".28"/>
+                  <circle cx="16" cy="113" r="7" fill="#101b2b" stroke="#50647c" stroke-width="2"/><circle cx="70" cy="113" r="7" fill="#101b2b" stroke="#50647c" stroke-width="2"/>
+                  <circle cx="16" cy="113" r="2" fill="#7e92a9"/><circle cx="70" cy="113" r="2" fill="#7e92a9"/>
+                  <text x="43" y="51" text-anchor="middle" fill="#e6fff8" class="svg-mass">m</text><text id="mass-label" x="43" y="73" text-anchor="middle" fill="#7ef0d1" class="svg-mass-value">2.0 kg</text>
+                </g>
+                <text x="93" y="253" class="svg-caption ground-caption">SUPERFICIE SIN FRICCIÓN</text>
+              </svg>
+            </div>
+            <div class="scene-legend"><span><i class="legend-dot spring-dot"></i>Resorte <b>k</b></span><span><i class="legend-dot damper-dot"></i>Amortiguador <b>c</b></span><span><i class="legend-dash"></i>Equilibrio</span></div>
+            <div class="simulation-controls"><div class="primary-controls"><button class="button button-primary" id="push-button" type="button"><svg class="icon"><use href="#i-arrow-right" id="push-icon"/></svg><span>Empujar masa</span></button><button class="icon-button direction-button" id="direction-toggle" type="button" title="Cambiar dirección del empuje" aria-label="Cambiar dirección del empuje, actualmente a la derecha"><svg class="icon"><use href="#i-arrow-right" id="direction-icon"/></svg></button><button class="icon-button" id="play-pause" type="button" title="Pausar simulación" aria-label="Pausar simulación"><svg class="icon"><use href="#i-pause" id="play-icon"/></svg></button><button class="icon-button" id="restart" type="button" title="Reiniciar movimiento" aria-label="Reiniciar movimiento"><svg class="icon"><use href="#i-reset"/></svg></button><label class="speed-control" title="Velocidad de la simulación"><span class="sr-only">Velocidad de la simulación</span><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><svg class="icon"><use href="#i-down"/></svg></label></div><span class="drag-hint"><svg class="icon"><use href="#i-pointer"/></svg>O arrastra la masa</span></div>
+          </section>
+
+          <section class="panel chart-panel" aria-labelledby="chart-title">
+            <div class="panel-heading chart-heading"><div class="panel-title"><span class="heading-icon"><svg class="icon"><use href="#i-activity"/></svg></span><div><h2 id="chart-title">Respuesta en el tiempo</h2><p>Observa cómo evoluciona el sistema.</p></div></div><div class="chart-actions"><div class="chart-tabs" role="tablist" aria-label="Variable de la gráfica"><button class="chart-tab active" type="button" role="tab" aria-selected="true" data-chart="position">Posición</button><button class="chart-tab" type="button" role="tab" aria-selected="false" data-chart="velocity">Velocidad</button><button class="chart-tab" type="button" role="tab" aria-selected="false" data-chart="energy">Energía</button></div><button class="icon-button export-button" id="export-data" type="button" title="Descargar datos en CSV" aria-label="Descargar datos en CSV"><svg class="icon"><use href="#i-download"/></svg></button></div></div>
+            <div class="chart-area"><canvas id="chart" role="img" aria-label="Gráfica de posición frente al tiempo, en metros y segundos"></canvas><div class="chart-tooltip" id="chart-tooltip" hidden></div></div>
+            <div class="chart-footer"><span><i class="legend-dot chart-dot" id="chart-dot"></i><span id="chart-legend">Posición x(t)</span><i class="legend-dash"></i><span id="chart-zero-label">Equilibrio</span></span><span class="chart-time">t = <strong id="chart-time">0.00</strong> s</span></div>
+          </section>
+        </div>
+
+        <div class="controls-column">
+          <section class="panel parameters-panel" aria-labelledby="parameters-title">
+            <div class="panel-heading"><div class="panel-title"><span class="heading-icon"><svg class="icon"><use href="#i-sliders"/></svg></span><div><h2 id="parameters-title">Configura tu sistema</h2><p>Cambia algo. Observa qué pasa.</p></div></div></div>
+            <div class="parameter-body">
+              <div class="parameter" data-color="mint"><div class="parameter-label"><label for="mass-slider">Masa <i>m</i></label><div class="number-field"><input id="mass-number" type="number" min="0.5" max="10" step="0.1" value="2.0" aria-label="Masa en kilogramos"><span>kg</span></div></div><input id="mass-slider" class="range" type="range" min="0.5" max="10" step="0.1" value="2" aria-label="Masa en kilogramos"><div class="range-labels"><span>0.5 kg</span><span>10 kg</span></div></div>
+              <div class="parameter" data-color="blue"><div class="parameter-label"><label for="spring-slider">Rigidez por resorte <i>k</i></label><div class="number-field"><input id="spring-number" type="number" min="0" max="100" step="1" value="20" aria-label="Rigidez por resorte en newtons por metro"><span>N/m</span></div></div><input id="spring-slider" class="range" type="range" min="0" max="100" step="1" value="20" aria-label="Rigidez por resorte en newtons por metro"><div class="range-labels"><span>0 N/m</span><span>100 N/m</span></div></div>
+              <div class="parameter" data-color="purple"><div class="parameter-label"><label for="damper-slider">Amortiguamiento <i>c</i></label><div class="number-field"><input id="damper-number" type="number" min="0" max="30" step="0.05" value="1.2" aria-label="Amortiguamiento por elemento en newton segundo por metro"><span>N·s/m</span></div></div><input id="damper-slider" class="range" type="range" min="0" max="30" step="0.05" value="1.2" aria-label="Amortiguamiento por elemento en newton segundo por metro"><div class="range-labels"><span>0 N·s/m</span><span>30 N·s/m</span></div></div>
+              <div class="components"><div class="component-row"><div><span class="component-icon spring-color"><svg class="icon"><use href="#i-spring"/></svg></span><span>Resortes</span></div><div class="stepper"><button type="button" data-component="springs" data-step="-1" aria-label="Quitar un resorte"><svg class="icon"><use href="#i-minus"/></svg></button><output id="springs-count" aria-live="polite">1</output><button type="button" data-component="springs" data-step="1" aria-label="Agregar un resorte"><svg class="icon"><use href="#i-plus"/></svg></button></div></div><div class="component-row"><div><span class="component-icon damper-color"><svg class="icon"><use href="#i-damper"/></svg></span><span>Amortiguadores</span></div><div class="stepper"><button type="button" data-component="dampers" data-step="-1" aria-label="Quitar un amortiguador"><svg class="icon"><use href="#i-minus"/></svg></button><output id="dampers-count" aria-live="polite">1</output><button type="button" data-component="dampers" data-step="1" aria-label="Agregar un amortiguador"><svg class="icon"><use href="#i-plus"/></svg></button></div></div><p class="component-note"><svg class="icon"><use href="#i-info"/></svg>Los elementos se suman en paralelo.</p></div>
+              <div class="parameter impulse-parameter" data-color="mint"><div class="parameter-label"><label for="impulse-slider">Impulso <i>J</i></label><div class="number-field"><input id="impulse-number" type="number" min="1" max="20" step="0.5" value="8" aria-label="Impulso en newton segundo"><span>N·s</span></div></div><input id="impulse-slider" class="range" type="range" min="1" max="20" step="0.5" value="8" aria-label="Impulso en newton segundo"><div class="range-labels"><span>1 N·s</span><span>20 N·s</span></div></div>
+              <div class="preset-section"><p>PRUEBA UN CASO</p><div class="preset-buttons"><button type="button" data-preset="oscillating" class="preset active" aria-pressed="true" title="Subamortiguado: oscila mientras pierde energía">Oscilante</button><button type="button" data-preset="critical" class="preset" aria-pressed="false" title="Críticamente amortiguado: vuelve al equilibrio sin oscilar lo más rápido posible">Crítico</button><button type="button" data-preset="overdamped" class="preset" aria-pressed="false" title="Sobreamortiguado: vuelve lentamente al equilibrio sin oscilar">Suave</button></div></div>
+            </div>
+          </section>
+
+          <section class="panel insight-panel" aria-labelledby="insight-title"><div class="insight-top"><span class="insight-icon"><svg class="icon"><use href="#i-bulb"/></svg></span><div><p>RÉGIMEN ACTUAL</p><h2 id="insight-title">Subamortiguado</h2></div><span class="regime-indicator" id="regime-indicator"><i></i></span></div><p id="insight-description">La masa oscila alrededor del equilibrio y pierde energía con cada movimiento hasta detenerse.</p><div class="insight-footer"><span>ζ = <strong id="damping-ratio">0.095</strong></span><a href="#ecuaciones">Ver ecuaciones <svg class="icon"><use href="#i-arrow-right"/></svg></a></div></section>
+        </div>
+      </div>
+
+      <section class="learn-section" aria-labelledby="learn-title"><div class="learn-heading"><div><div class="eyebrow"><span></span> DETRÁS DEL MOVIMIENTO</div><h2 id="learn-title">Entiende lo que ves<span>.</span></h2></div><p>La física tiene una historia. Y las ecuaciones cuentan parte de ella.</p></div>
+        <div class="learn-grid">
+          <article class="panel equations-panel" id="ecuaciones"><div class="panel-heading"><div class="panel-title"><span class="heading-icon"><svg class="icon"><use href="#i-book"/></svg></span><div><h2>Las ecuaciones</h2><p>El lenguaje del sistema.</p></div></div><span class="section-index">01 / 02</span></div><div class="equation-content"><p>La segunda ley de Newton describe el equilibrio entre la inercia, la fuerza elástica y la fricción viscosa.</p><div class="main-equation"><span>m</span> ẍ(t) + <span>c</span> ẋ(t) + <span>k</span> x(t) = F(t)</div><div class="equation-key"><span><i class="legend-dot mass-dot"></i><b>m</b> masa</span><span><i class="legend-dot damper-dot"></i><b>c</b> amortiguamiento</span><span><i class="legend-dot spring-dot"></i><b>k</b> rigidez</span></div><div class="formula-grid"><div><span>Frecuencia natural</span><strong>ωₙ = √(k/m)</strong></div><div><span>Factor de amortiguamiento</span><strong>ζ = c / (2√(km))</strong></div></div><details class="equation-details"><summary>Ver más ecuaciones <svg class="icon"><use href="#i-down"/></svg></summary><div><p><strong>Elementos en paralelo:</strong> k = Σ kᵢ y c = Σ cᵢ. Los valores de los controles son por elemento.</p><p><strong>Respuesta libre:</strong> F(t) = 0 después de soltar o empujar la masa. Un impulso J cambia la velocidad instantáneamente: Δv = J/m.</p><p><strong>Si 0 &lt; ζ &lt; 1:</strong> x(t) = A e<sup>−ζωₙt</sup> cos(ω<sub>d</sub>t − φ), con ω<sub>d</sub> = ωₙ√(1−ζ²). Si ζ = 0, la amplitud no disminuye.</p><p><strong>Si ζ = 1:</strong> x(t) = (A + Bt)e<sup>−ωₙt</sup>. Si ζ &gt; 1: x(t) = A e<sup>r₁t</sup> + B e<sup>r₂t</sup>, con r₁,₂ = −ζωₙ ± ωₙ√(ζ²−1).</p><p><strong>Energía mecánica:</strong> E = ½mv² + ½kx². Con amortiguamiento, dE/dt = −cv² ≤ 0.</p><p><strong>Función de transferencia:</strong> X(s)/F(s) = 1/(ms² + cs + k), considerando condiciones iniciales nulas.</p></div></details></div></article>
+          <article class="panel history-panel" id="historia"><div class="panel-heading"><div class="panel-title"><span class="heading-icon"><svg class="icon"><use href="#i-clock"/></svg></span><div><h2>Un poco de historia</h2><p>Ideas que siguen moviendo el mundo.</p></div></div><span class="section-index">02 / 02</span></div><div class="history-content"><p>La observación del movimiento oscilatorio ayudó a construir la física y la ingeniería modernas.</p><ol class="timeline"><li><span class="timeline-dot"></span><time>~1580</time><div><strong>Galileo y los péndulos</strong><p>Sus observaciones sobre oscilaciones contribuyeron al estudio del movimiento periódico.</p></div></li><li><span class="timeline-dot"></span><time>1678</time><div><strong>Hooke y la elasticidad</strong><p>Robert Hooke publicó su ley: la fuerza de un resorte es proporcional a su deformación.</p></div></li><li><span class="timeline-dot"></span><time>1877</time><div><strong>Rayleigh y las vibraciones</strong><p><em>The Theory of Sound</em> reunió herramientas para estudiar vibraciones y sistemas oscilatorios.</p></div></li></ol><p class="history-today"><svg class="icon"><use href="#i-arrow-right"/></svg>Hoy: suspensiones, edificios, instrumentos y más.</p></div></article>
+        </div>
+      </section>
+      <footer class="page-footer"><span>Hecho para aprender experimentando<span>.</span></span><a href="#laboratorio">Volver arriba <svg class="icon"><use href="#i-arrow-up"/></svg></a></footer>
+    </main>
+  </div>
+
+  <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-title"><div class="guide-header"><div><span class="eyebrow"><span></span> GUÍA RÁPIDA</span><h2 id="guide-title">Experimenta sin miedo<span>.</span></h2></div><button class="icon-button" id="close-guide" type="button" aria-label="Cerrar guía"><svg class="icon"><use href="#i-close"/></svg></button></div><p>Este laboratorio modela una masa que se mueve horizontalmente, sin fricción con el suelo. Los resortes y amortiguadores están conectados en paralelo.</p><ol><li><span>01</span><div><strong>Da el primer empuje</strong><p>Pulsa «Empujar masa» o arrastra el bloque y suéltalo. También puedes enfocar la masa y usar las flechas del teclado.</p></div></li><li><span>02</span><div><strong>Cambia una sola cosa</strong><p>Ajusta m, k o c. Agrega elementos y compara la frecuencia y el tiempo que tarda en detenerse.</p></div></li><li><span>03</span><div><strong>Observa y compara</strong><p>Alterna entre posición, velocidad y energía. Prueba los casos «Oscilante», «Crítico» y «Suave».</p></div></li></ol><button class="button button-primary guide-done" id="guide-done" type="button">¡A experimentar! <svg class="icon"><use href="#i-arrow-right"/></svg></button></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden><svg class="icon"><use href="#i-check"/></svg><span></span></div>
+  <noscript><div class="noscript">Activa JavaScript para usar el simulador interactivo. Las ecuaciones y la historia siguen disponibles.</div></noscript>
+</body>
+</html>

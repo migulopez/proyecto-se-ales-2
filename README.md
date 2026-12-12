@@ -2,11 +2,15 @@
 
 Un laboratorio interactivo en español para **Señales y Sistemas II**. El primer módulo explora un sistema mecánico de un grado de libertad: una masa conectada en paralelo a resortes y amortiguadores. Incluye simulación, gráficas en tiempo real, ecuaciones, historia y una guía rápida.
 
-## Abrir el laboratorio
+![Así se ve el laboratorio Oscila](capturas/oscila.png)
 
-- Abre `index.html` directamente en un navegador moderno. No necesita instalación, conexión a Internet ni dependencias externas.
-- O ejecuta `npm start` y abre `http://localhost:3000`. También puedes usar `npm run dev`. El servidor acepta `PORT` o `--port` (por ejemplo, `npm start -- --port 4173`).
-- Ejecuta `npm test` para comprobar el modelo físico con las pruebas integradas de Node.js (Node 18 o superior).
+## Abrir o descargar el laboratorio
+
+**Lo más fácil:** descarga únicamente `index.html` y ábrelo con doble clic en Chrome, Edge, Firefox o Safari. El archivo es autónomo: incluye el diseño, la simulación, los iconos y la fuente. No necesitas descargar la carpeta `assets`, instalar nada ni tener Internet.
+
+En GitHub, abre `index.html` y usa **Download raw file** (el icono de descarga), o descarga el repositorio como ZIP y abre el `index.html` de la carpeta descomprimida. La vista de código de GitHub muestra el archivo como texto; no es el simulador.
+
+Si prefieres un servidor local, ejecuta `npm start` y abre `http://localhost:3000`. También puedes usar `npm run dev`. El servidor acepta `PORT` o `--port` (por ejemplo, `npm start -- --port 4173`).
 
 ## Cómo experimentar
 
@@ -33,13 +37,14 @@ Después de un empuje, `F(t) = 0`: la masa responde libremente. El impulso `J` s
 
 El integrador usa Runge–Kutta de cuarto orden con pasos máximos de `1/240 s`. Los parámetros se pueden cambiar sin interrumpir el movimiento. Los casos críticos y sobreamortiguados se ilustran soltando la masa desde una posición inicial distinta del equilibrio. La visualización adapta su escala si la masa se aleja mucho del equilibrio; las gráficas conservan las unidades físicas.
 
-## Estructura
+## Desarrollo y pruebas
 
-- `index.html`: estructura, interfaz, ecuaciones e historia.
-- `styles.css`: diseño adaptable y accesible.
-- `app.js`: simulación, controles y gráficas (sin bibliotecas).
-- `physics.js`: modelo físico reutilizable y comprobado por las pruebas.
-- `tests/physics.test.js`: pruebas del modelo.
-- `assets/`: fuente Inter local y favicon; la licencia de la fuente está incluida.
+- `index.html`: archivo autónomo listo para descargar y abrir; no edites este archivo manualmente.
+- `src/index.html`: plantilla HTML editable.
+- `styles.css`, `app.js` y `physics.js`: estilos, interfaz y modelo físico editables.
+- `npm run build`: regenera `index.html` con todos los recursos incluidos. `npm start` y `npm run dev` también lo regeneran.
+- `npm test`: pruebas del modelo y comprobación de que el HTML autónomo está sincronizado (Node 18 o superior).
+- `assets/`: fuentes originales del icono y la fuente Inter; la licencia de Inter está incluida.
+- `capturas/oscila.png`: captura de referencia del laboratorio.
 
 La interfaz respeta la preferencia de movimiento reducido: el ejemplo se muestra en pausa y se puede iniciar manualmente. No se recopilan datos del usuario.

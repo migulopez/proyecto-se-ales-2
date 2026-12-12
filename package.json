@@ -4,6 +4,9 @@
   "private": true,
   "description": "Laboratorio interactivo de señales y sistemas: masa, resorte y amortiguador.",
   "scripts": {
+    "build": "node scripts/build-standalone.js",
+    "prestart": "npm run build",
+    "predev": "npm run build",
     "start": "node server.js",
     "dev": "node server.js",
     "test": "node --test"
