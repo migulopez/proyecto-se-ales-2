@@ -1,0 +1,12 @@
+{
+  "name": "oscila-laboratorio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Laboratorio interactivo de señales y sistemas: masa, resorte y amortiguador.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}
