@@ -36,6 +36,7 @@
   let pulseTimer = 0;
   let chartGeometry = null;
   let chartHover = null;
+  let currentModule = 'mechanics';
 
   function format(value, digits = 2) {
     if (value === null || !Number.isFinite(value)) return '—';
@@ -330,7 +331,7 @@
 
   function selectChart(mode) {
     chartMode = mode;
-    $$('.chart-tab').forEach(button => {
+    $$('[data-chart]').forEach(button => {
       const active = button.dataset.chart === mode;
       button.classList.toggle('active', active);
       button.setAttribute('aria-selected', String(active));
@@ -508,8 +509,8 @@
     notify(`Masa soltada desde ${signed(state.x)} m.`);
   }
 
-  function openGuide() { $('#guide-dialog').showModal(); closeSidebar(); }
-  function closeGuide() { $('#guide-dialog').close(); }
+  function openGuide() { (currentModule === 'filters' ? $('#filter-guide-dialog') : $('#guide-dialog')).showModal(); closeSidebar(); }
+  function closeGuide() { if ($('#guide-dialog').open) $('#guide-dialog').close(); if ($('#filter-guide-dialog').open) $('#filter-guide-dialog').close(); }
   function closeSidebar() {
     $('#sidebar').classList.remove('open');
     syncSidebarInert();
@@ -524,11 +525,50 @@
   }
 
   function setActiveNav(id) {
+    const normalized = id === 'filtros-teoria' ? 'ecuaciones' : id === 'filtros-historia' ? 'historia' : id;
     $$('.main-nav [data-nav]').forEach(link => {
-      const active = link.dataset.nav === id;
+      const active = link.dataset.nav === normalized;
       link.classList.toggle('active', active);
       if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
     });
+  }
+
+  function showModule(module, options = {}) {
+    currentModule = module === 'filters' ? 'filters' : 'mechanics';
+    const filters = currentModule === 'filters';
+    $('#mechanics-module').hidden = filters;
+    $('#filters-module').hidden = !filters;
+    document.body.dataset.module = currentModule;
+    $$('[data-module-tab]').forEach(tab => {
+      const active = tab.dataset.moduleTab === currentModule;
+      tab.classList.toggle('active', active); tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
+    });
+    $('#breadcrumb-module').textContent = filters ? 'Laboratorio 02' : 'Laboratorio 01';
+    $('#topic-number').textContent = filters ? '02' : '01';
+    $('#topic-title').textContent = filters ? 'Filtros activos y pasivos' : 'Movimiento mecánico';
+    $('#topic-detail').textContent = filters ? 'RC · RLC · Sallen-Key' : 'Masa · Resorte · Amortiguador';
+    $('#nav-equations').href = filters ? '#filtros-teoria' : '#ecuaciones';
+    $('#nav-equations-label').textContent = filters ? 'Teoría de filtros' : 'Ecuaciones';
+    $('#nav-history').href = filters ? '#filtros-historia' : '#historia';
+    setActiveNav(filters ? 'filtros' : 'laboratorio');
+    if (options.hash !== false) {
+      const hash = filters ? '#filtros' : '#laboratorio';
+      if (window.location.hash !== hash) window.history.replaceState(null, '', hash);
+    }
+    if (options.scroll !== false) window.scrollTo({ top: 0, behavior: 'instant' });
+    window.dispatchEvent(new CustomEvent('oscila:module', { detail: { module: currentModule } }));
+    if (!filters) requestAnimationFrame(drawChart);
+  }
+
+  function routeFromHash() {
+    const id = window.location.hash.slice(1);
+    if (id === 'filtros' || id.startsWith('filtros-')) {
+      showModule('filters', { hash: false, scroll: false });
+      if (id !== 'filtros') { setActiveNav(id); requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })); }
+    } else if (id === 'laboratorio' || id === 'ecuaciones' || id === 'historia' || !id) {
+      showModule('mechanics', { hash: false, scroll: false });
+      if (id) setActiveNav(id);
+    }
   }
 
   ['mass', 'spring', 'damper', 'impulse'].forEach(name => {
@@ -546,12 +586,12 @@
     changeConfiguration(key, config[key] + Number(button.dataset.step), true);
   }));
   $$('.preset').forEach(button => button.addEventListener('click', () => applyPreset(button.dataset.preset)));
-  $$('.chart-tab').forEach(button => {
+  $$('[data-chart]').forEach(button => {
     button.addEventListener('click', () => selectChart(button.dataset.chart));
     button.addEventListener('keydown', event => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
-      const tabs = $$('.chart-tab');
+      const tabs = $$('[data-chart]');
       const index = tabs.indexOf(button);
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
       selectChart(tabs[next].dataset.chart); tabs[next].focus();
@@ -594,6 +634,9 @@
   $('#close-guide').addEventListener('click', closeGuide);
   $('#guide-done').addEventListener('click', closeGuide);
   $('#guide-dialog').addEventListener('click', event => { if (event.target === $('#guide-dialog')) closeGuide(); });
+  $('#close-filter-guide').addEventListener('click', closeGuide);
+  $('#filter-guide-done').addEventListener('click', closeGuide);
+  $('#filter-guide-dialog').addEventListener('click', event => { if (event.target === $('#filter-guide-dialog')) closeGuide(); });
   $('#menu-toggle').addEventListener('click', () => {
     const open = $('#sidebar').classList.toggle('open');
     syncSidebarInert();
@@ -604,10 +647,28 @@
   });
   $('#sidebar-backdrop').addEventListener('click', closeSidebar);
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSidebar(); });
-  $$('.sidebar a[href^="#"]').forEach(link => link.addEventListener('click', () => { setActiveNav(link.dataset.nav || 'laboratorio'); closeSidebar(); }));
+  $$('.sidebar a[href^="#"]').forEach(link => link.addEventListener('click', event => {
+    const id = link.getAttribute('href').slice(1);
+    if (link.dataset.moduleLink) { event.preventDefault(); showModule(link.dataset.moduleLink); }
+    else if (id === 'laboratorio') { event.preventDefault(); showModule('mechanics'); }
+    else { setActiveNav(id); }
+    closeSidebar();
+  }));
+  $$('[data-module-tab]').forEach(button => {
+    button.addEventListener('click', () => showModule(button.dataset.moduleTab));
+    button.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const tabs = $$('[data-module-tab]'); const index = tabs.indexOf(button);
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      showModule(tabs[next].dataset.moduleTab); tabs[next].focus();
+    });
+  });
   $$('a[href="#ecuaciones"]').forEach(link => link.addEventListener('click', () => setActiveNav('ecuaciones')));
-  $$('.page-footer a').forEach(link => link.addEventListener('click', () => setActiveNav('laboratorio')));
-  if (window.location.hash) setActiveNav(window.location.hash.slice(1));
+  $$('a[href="#filtros-teoria"]').forEach(link => link.addEventListener('click', () => setActiveNav('filtros-teoria')));
+  $$('.page-footer a').forEach(link => link.addEventListener('click', event => { if (link.getAttribute('href') === '#laboratorio') { event.preventDefault(); showModule('mechanics'); } else if (link.getAttribute('href') === '#filtros') { event.preventDefault(); showModule('filters'); } }));
+  window.addEventListener('hashchange', routeFromHash);
+  routeFromHash();
   syncSidebarInert();
   window.addEventListener('resize', syncSidebarInert);
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(drawChart).observe(canvas.parentElement);
@@ -618,7 +679,7 @@
     if (!lastFrame) lastFrame = timestamp;
     const elapsed = Math.min((timestamp - lastFrame) / 1000, 0.06);
     lastFrame = timestamp;
-    if (running && !dragging && !document.hidden) {
+    if (running && !dragging && !document.hidden && currentModule === 'mechanics') {
       let remaining = elapsed * speed;
       while (remaining > 1e-8) {
         const dt = Math.min(1 / 240, remaining);
@@ -628,7 +689,7 @@
         if (sampleClock >= 1 / 30 - 1e-8) { record(); sampleClock = 0; }
       }
     }
-    if (timestamp - lastPaint > 28) {
+    if (timestamp - lastPaint > 28 && currentModule === 'mechanics') {
       updateScene();
       updateLiveStatus();
       drawChart();

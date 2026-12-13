@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1120">
-  <meta name="description" content="Un laboratorio interactivo para aprender sobre señales y sistemas: experimenta con masas, resortes y amortiguadores.">
+  <meta name="description" content="Un laboratorio interactivo para aprender sobre señales y sistemas: experimenta con masas, resortes, amortiguadores y filtros activos y pasivos.">
   <title>Oscila. — Laboratorio de señales y sistemas</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTUiIGZpbGw9IiMxNzNiM2IiIHN0cm9rZT0iIzI0NTY1MiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEwIDMyaDEwbDctMTcgMTAgMzQgNy0xN2gxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzBmMWNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=" type="image/svg+xml">
   <style>
@@ -25,6 +25,17 @@
 @media(max-width:700px){.button.reset-all{font-size:0}.scene-wrap{height:210px}}
 @media(max-width:365px){.scene-wrap{height:190px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.module-switch{display:flex;align-items:center;gap:3px;padding:3px;border:1px solid #263750;border-radius:8px;background:#0f1a2b;margin:0 auto}.module-tab{display:flex;align-items:center;gap:6px;min-height:29px;padding:0 10px;border:0;border-radius:5px;background:transparent;color:#839aba;font-size:10px;font-weight:600;white-space:nowrap}.module-tab>span{color:#607b9d;font-size:8px;font-weight:650}.module-tab .icon{width:14px;height:14px;stroke-width:1.7}.module-tab:hover{color:#a8f9e4}.module-tab.active{color:#79efd0;background:#1a3a3d}.module-tab.active>span{color:#65e8c3}.nav-link:not(.active) .nav-indicator{display:none}.filter-workspace{display:grid;grid-template-columns:minmax(0,1fr) 328px;gap:21px;align-items:start}.filter-visual-column,.filter-controls-column{display:flex;flex-direction:column;gap:18px;min-width:0}.filter-chart-area{height:220px;margin:0 17px;position:relative}.filter-chart-area canvas,.filter-response-area canvas{display:block;width:100%;height:100%}.filter-response-area{height:175px;margin:0 17px}.filter-chart-footer{min-height:32px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 19px 7px;color:#7893b5;font-size:8px}.filter-legend{display:flex;gap:12px;align-items:center;white-space:nowrap}.filter-legend>span{display:flex;gap:5px;align-items:center}.filter-input-dot{background:#75a7ff}.filter-output-dot{background:#63e8c3}.filter-response-dot{background:#aa99ff}.filter-signal-summary{border-top:1px solid #24364f;min-height:43px;display:flex;align-items:center;justify-content:center;gap:13px;padding:8px 14px;color:#a8bfdc;font-size:9px;flex-wrap:wrap}.filter-signal-summary>span{display:flex;align-items:center;gap:5px;white-space:nowrap}.filter-signal-summary .icon{width:14px;height:14px;color:#5d7c9f}.filter-parameter-body{padding:0 19px 17px}.filter-field{margin:0 0 8px;display:flex;flex-direction:column;gap:5px}.filter-field>label{color:#c3d3e9;font-size:10px;font-weight:550}.filter-select-wrap{position:relative}.filter-select-wrap select{width:100%;height:31px;appearance:none;border:1px solid #2a3d56;border-radius:6px;background:#111e32;color:#d6e6fa;padding:0 27px 0 9px;font-size:10px;cursor:pointer}.filter-select-wrap select:hover{border-color:#4cae99}.filter-select-wrap>.icon{position:absolute;right:8px;top:9px;width:12px;height:12px;color:#7895ba;pointer-events:none}.filter-number-field{flex-direction:row;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.filter-input{height:26px;display:flex;align-items:center;gap:4px;padding:0 6px;border:1px solid #2a3d56;border-radius:5px;background:#111e32;color:#7f99bc;font-size:8px;white-space:nowrap}.filter-input input{width:51px;padding:0;border:0;background:none;color:#e1edfc;text-align:right;font-size:10px;font-weight:650;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums;outline:none}.filter-input input::-webkit-inner-spin-button,.filter-input input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.filter-input:focus-within{border-color:var(--mint)}.filter-range{--slider-color:var(--mint);margin-top:3px}.filter-parameter-body .range-labels{margin-top:6px;font-size:8px}.filter-mix-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.filter-mix-fields .filter-number-field{margin-top:0;gap:4px}.filter-mix-fields .filter-field>label{font-size:9px}.filter-mix-fields .filter-input input{width:40px}.filter-divider{height:1px;background:#263750;margin:13px 0}.filter-category{display:flex;gap:5px}.filter-category button{flex:1;border:1px solid #2a3b54;border-radius:5px;background:#142137;color:#91a8c8;min-height:28px;font-size:9px;font-weight:600}.filter-category button:hover{color:#79efd0;border-color:#4cae99}.filter-category button.active{background:#1a3a3b;border-color:#2a665f;color:#78efd0}.filter-apply{width:100%;margin-top:14px}.filter-control-note{margin:8px 0 0;color:#738eaf;font-size:8px;line-height:1.5}.filter-circuit-panel .panel-heading{min-height:58px}.filter-circuit-badge{padding:3px 6px;border-radius:4px;background:#1b304d;color:#8eb5ff;font-size:7px;font-weight:700;letter-spacing:.5px;white-space:nowrap}.filter-circuit-badge.active{background:#2d2851;color:#b3a3ff}.filter-circuit{display:block;width:calc(100% - 22px);height:155px;margin:0 11px;overflow:visible}.filter-circuit text{font-family:Inter,sans-serif;font-size:11px;font-weight:600;fill:#b9d1ef}.filter-circuit .circuit-caption{font-size:9px;fill:#7897bc;font-weight:550}.filter-circuit .circuit-wire{fill:none;stroke:#6e8aaf;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.filter-circuit .circuit-resistor{fill:none;stroke:#75a7ff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.filter-circuit .circuit-capacitor{fill:none;stroke:#aa99ff;stroke-width:2.5;stroke-linecap:round}.filter-circuit .circuit-inductor{fill:none;stroke:#f3c77e;stroke-width:2.5;stroke-linecap:round}.filter-circuit .circuit-opamp{fill:#173a3b;stroke:#65e8c3;stroke-width:2;stroke-linejoin:round}.filter-circuit .circuit-output{fill:none;stroke:#65e8c3;stroke-width:2;stroke-linecap:round}.filter-circuit .circuit-ground{fill:none;stroke:#607da3;stroke-width:2;stroke-linecap:round}.filter-circuit-note{margin:0 15px 13px;color:#7e9bc0;font-size:8px;line-height:1.5;text-align:center;white-space:pre-line}.filter-table-wrap{padding:0 17px 13px;overflow:auto}.filter-table{width:100%;border-collapse:collapse;text-align:left;font-size:9px;color:#a8c0df;white-space:nowrap}.filter-table th{color:#7390b5;font-size:8px;font-weight:600;padding:0 6px 8px}.filter-table td{padding:7px 6px;border-top:1px solid #263750;font-variant-numeric:tabular-nums}.filter-table td:first-child{color:#d8e8fb;font-weight:600}.filter-table td:nth-child(3){color:#77efd0}.filter-table td:nth-child(4){color:#aa99ff}.filter-table tr.dominant td:first-child{color:#75f1d0}.filter-signal-panel.filter-applied{border-color:#62e8c3;box-shadow:0 0 20px #63e8c326}.text-button{border:0;background:transparent;color:#75ecca;font-size:8px;padding:3px 0;white-space:nowrap}.text-button:hover{color:#adffe9}.filter-insight{display:flex;gap:11px;align-items:center;margin-top:21px;padding:16px 19px;background:linear-gradient(145deg,#152637,#112133 65%,#111d30);border-color:#294453}.filter-insight>div{flex:1;min-width:0}.filter-insight p{margin:0;color:#92accd;font-size:10px;line-height:1.6}.filter-insight>div>p:first-child{color:#7793b5;font-size:8px;font-weight:650;letter-spacing:.6px;margin-bottom:3px}.filter-insight h2{margin:0 0 4px;color:#e8f1fc;font-size:12px;font-weight:650}.filter-insight>a{display:flex;gap:5px;align-items:center;color:#75ecca;font-size:9px;font-weight:600;white-space:nowrap}.filter-insight>a .icon{width:13px;height:13px}.filter-theory{margin-top:27px}.filter-learn-grid{grid-template-columns:1fr 1fr 1fr}.filter-theory-content{padding:0 17px 17px;color:#8fa8c7;font-size:9px;line-height:1.65}.filter-theory-content>p:first-child{margin:0 0 12px}.filter-equation{font-size:13px;white-space:normal;line-height:1.5}.filter-theory-content .formula-grid{margin-top:10px}.filter-theory-content .formula-grid strong{font-size:10px}.filter-class-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}.filter-class-row p{margin:0;font-size:9px}.filter-class-row strong{color:#d4e4f9;font-weight:600}.filter-class-badge{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:3px 5px;border-radius:4px;font-size:7px;font-weight:700;letter-spacing:.3px;flex:none}.filter-class-badge.passive{background:#1b304d;color:#8eb5ff}.filter-class-badge.active{background:#2d2851;color:#b3a3ff}.filter-types{display:flex;gap:5px;flex-wrap:wrap;margin:11px 0 8px}.filter-types span{padding:3px 6px;border:1px solid #2b405d;border-radius:4px;color:#9bb6d8;font-size:8px;background:#142137}.filter-class-note{margin:0;font-size:8px}.filter-history-panel .timeline li{grid-template-columns:45px 1fr}.filter-history-panel .timeline time{font-size:8px}.filter-history-panel .timeline strong{font-size:9px}.filter-history-panel .timeline p{font-size:8px}
+@media(min-width:1250px){.filter-workspace{grid-template-columns:minmax(0,1fr) 328px}.filter-visual-column,.filter-controls-column{gap:21px}.filter-field>label{font-size:11px}.filter-select-wrap select{font-size:11px}.filter-input input{font-size:11px}.filter-chart-footer{font-size:9px}.filter-signal-summary{font-size:10px}.filter-table{font-size:10px}.filter-table th{font-size:9px}.filter-theory-content{font-size:10px}.filter-class-row p{font-size:10px}.filter-history-panel .timeline strong{font-size:10px}.filter-history-panel .timeline p{font-size:9px}}
+@media(min-width:1450px){.filter-workspace{grid-template-columns:minmax(0,1fr) 350px}.filter-chart-area{height:240px}.filter-response-area{height:190px}}
+@media(max-width:1100px){.filter-workspace{grid-template-columns:minmax(0,1fr) 285px;gap:15px}.filter-visual-column,.filter-controls-column{gap:15px}.filter-learn-grid{grid-template-columns:1fr 1fr}.filter-history-panel{grid-column:1/-1}.filter-parameter-body{padding-left:15px;padding-right:15px}.filter-chart-area,.filter-response-area{margin-left:13px;margin-right:13px}.filter-chart-footer{padding-left:15px;padding-right:15px}.module-tab{padding-left:8px;padding-right:8px;font-size:9px}.module-tab>span{font-size:7px}.module-tab .icon{width:13px;height:13px}}
+@media(max-width:880px){.filter-workspace{grid-template-columns:minmax(0,1fr) 250px;gap:11px}.filter-visual-column,.filter-controls-column{gap:11px}.filter-field>label{font-size:9px}.filter-select-wrap select{font-size:9px}.filter-input input{width:42px;font-size:9px}.filter-mix-fields{gap:5px}.filter-mix-fields .filter-field>label{font-size:8px}.filter-mix-fields .filter-input input{width:34px}.filter-chart-area{height:200px}.filter-response-area{height:160px}.filter-chart-footer{font-size:7px}.filter-signal-summary{font-size:8px;gap:7px}.filter-table{font-size:8px}.filter-table th{font-size:7px}.filter-circuit{height:140px}.filter-circuit-note{font-size:7px}.filter-insight p{font-size:9px}.filter-insight h2{font-size:11px}.filter-insight>a{font-size:8px}.filter-theory-content{font-size:9px}.filter-class-row p{font-size:9px}}
+@media(max-width:700px){.topbar{gap:8px}.breadcrumb-course,.breadcrumb-chevron,#breadcrumb-module{display:none}.breadcrumb{gap:0}.module-switch{margin:0 auto;gap:2px;padding:2px}.module-tab{min-height:28px;padding:0 8px;font-size:9px;gap:4px}.module-tab>span{font-size:7px}.module-tab .icon{width:13px;height:13px}.help-button{font-size:0;gap:0}.help-button .icon{width:17px;height:17px}.filter-workspace{grid-template-columns:1fr;gap:15px}.filter-controls-column{order:-1}.filter-visual-column,.filter-controls-column{gap:15px}.filter-parameter-body{padding-left:15px;padding-right:15px}.filter-field>label{font-size:10px}.filter-select-wrap select{font-size:10px}.filter-input input{width:50px;font-size:10px}.filter-mix-fields .filter-field>label{font-size:9px}.filter-mix-fields .filter-input input{width:42px}.filter-chart-area{height:210px}.filter-response-area{height:170px}.filter-chart-footer{font-size:8px}.filter-signal-summary{font-size:9px}.filter-table{font-size:9px}.filter-table th{font-size:8px}.filter-circuit{height:170px}.filter-circuit-note{font-size:8px}.filter-insight{margin-top:15px;padding:13px 14px;align-items:flex-start}.filter-insight h2{font-size:11px}.filter-insight p{font-size:9px}.filter-insight>a{font-size:8px}.filter-learn-grid{grid-template-columns:1fr}.filter-history-panel{grid-column:auto}.filter-theory{margin-top:25px}.filter-theory-content{font-size:9px}.filter-class-row p{font-size:9px}}
+@media(max-width:365px){.module-tab{padding-left:6px;padding-right:6px;font-size:8px}.module-tab .icon{width:12px;height:12px}.filter-chart-footer{font-size:7px}.filter-signal-summary{font-size:8px}.filter-table{font-size:8px}.filter-table th{font-size:7px}.filter-insight>a{display:none}}
+
+@media(min-width:701px) and (max-width:1000px){.learning-mode{display:none}.topbar-actions{gap:0}}
+@media(min-width:701px) and (max-width:850px){.breadcrumb-course,.breadcrumb-chevron{display:none}.breadcrumb{gap:6px}.filter-workspace{grid-template-columns:1fr}.filter-controls-column{order:-1}.filter-learn-grid{grid-template-columns:1fr}.filter-history-panel{grid-column:auto}}
 
   </style>
 </head>
@@ -46,6 +57,7 @@
     <symbol id="i-mass" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9m-4-15.7 8 4.5"/></symbol>
     <symbol id="i-spring" viewBox="0 0 24 24"><path d="M2 12h3l2-5 3 10 4-10 3 10 2-5h3"/></symbol>
     <symbol id="i-damper" viewBox="0 0 24 24"><path d="M2 12h7m7 0h6M9 7v10m0-8h5v6H9m5-3h2m-2-3v6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4"/><circle cx="8" cy="5" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></symbol>
     <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2.5 0 2.5-7 5-7s2.5 14 5 14 2.5-14 5-14 2.5 7 5 7"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
@@ -73,13 +85,14 @@
     <div class="sidebar-content">
       <p class="nav-caption">APRENDE HACIENDO</p>
       <nav class="main-nav" aria-label="Secciones">
-        <a class="nav-link active" href="#laboratorio" data-nav="laboratorio" aria-current="page"><svg class="icon"><use href="#i-flask"/></svg><span>Laboratorio</span><span class="nav-indicator"></span></a>
-        <a class="nav-link" href="#ecuaciones" data-nav="ecuaciones"><svg class="icon"><use href="#i-book"/></svg><span>Ecuaciones</span></a>
-        <a class="nav-link" href="#historia" data-nav="historia"><svg class="icon"><use href="#i-clock"/></svg><span>Historia</span></a>
+        <a class="nav-link active" href="#laboratorio" data-nav="laboratorio" data-module-link="mechanics" aria-current="page"><svg class="icon"><use href="#i-flask"/></svg><span>Laboratorio</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" href="#filtros" data-nav="filtros" data-module-link="filters"><svg class="icon"><use href="#i-filter"/></svg><span>Filtros</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" id="nav-equations" href="#ecuaciones" data-nav="ecuaciones"><svg class="icon"><use href="#i-book"/></svg><span id="nav-equations-label">Ecuaciones</span></a>
+        <a class="nav-link" id="nav-history" href="#historia" data-nav="historia"><svg class="icon"><use href="#i-clock"/></svg><span>Historia</span></a>
         <button class="nav-link" type="button" data-open-guide><svg class="icon"><use href="#i-help"/></svg><span>Guía rápida</span></button>
       </nav>
       <p class="nav-caption topics-caption">EN ESTE MÓDULO</p>
-      <div class="topic-card"><span class="topic-number">01</span><div><strong>Movimiento mecánico</strong><small>Masa · Resorte · Amortiguador</small></div><span class="topic-dot"></span></div>
+      <div class="topic-card"><span class="topic-number" id="topic-number">01</span><div><strong id="topic-title">Movimiento mecánico</strong><small id="topic-detail">Masa · Resorte · Amortiguador</small></div><span class="topic-dot"></span></div>
       <div class="sidebar-note"><svg class="icon"><use href="#i-bulb"/></svg><p>Las mejores ideas empiezan con un <strong>¿qué pasaría si…?</strong></p></div>
     </div>
     <div class="sidebar-footer"><a href="https://github.com/migulopez/proyecto-se-ales-2" target="_blank" rel="noreferrer"><svg class="icon"><use href="#i-github"/></svg><span>Ver repositorio</span><svg class="icon external"><use href="#i-external"/></svg></a><small>HECHO PARA EXPERIMENTAR <span>·</span> v1.0</small></div>
@@ -87,11 +100,13 @@
 
   <div class="app-shell">
     <header class="topbar">
-      <div class="breadcrumb"><button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"/></svg></button><svg class="icon breadcrumb-icon"><use href="#i-grid"/></svg><span>Señales y Sistemas II</span><svg class="icon breadcrumb-chevron"><use href="#i-chevron"/></svg><strong>Laboratorio 01</strong></div>
+      <div class="breadcrumb"><button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"/></svg></button><svg class="icon breadcrumb-icon"><use href="#i-grid"/></svg><span class="breadcrumb-course">Señales y Sistemas II</span><svg class="icon breadcrumb-chevron"><use href="#i-chevron"/></svg><strong id="breadcrumb-module">Laboratorio 01</strong></div>
+      <div class="module-switch" role="tablist" aria-label="Módulos del laboratorio"><button id="module-mechanics-tab" class="module-tab active" type="button" role="tab" aria-selected="true" aria-controls="mechanics-module" data-module-tab="mechanics"><span>01</span><svg class="icon"><use href="#i-flask"/></svg>Mecánica</button><button id="module-filters-tab" class="module-tab" type="button" role="tab" aria-selected="false" aria-controls="filters-module" data-module-tab="filters"><span>02</span><svg class="icon"><use href="#i-filter"/></svg>Filtros</button></div>
       <div class="topbar-actions"><span class="learning-mode"><span></span> Modo aprendizaje</span><button class="help-button" type="button" data-open-guide><svg class="icon"><use href="#i-help"/></svg><span>¿Cómo funciona?</span></button></div>
     </header>
 
     <main class="main-content" id="laboratorio">
+      <div id="mechanics-module" role="tabpanel" aria-labelledby="module-mechanics-tab">
       <section class="page-heading" aria-labelledby="page-title">
         <div><div class="eyebrow"><span></span> LABORATORIO 01 <b> / </b> MECÁNICA <span class="interactive-tag">INTERACTIVO</span></div><h1 id="page-title">Masa, resorte y amortiguador<span>.</span></h1><p>Empuja la masa, cambia los parámetros y descubre cómo se mueve un sistema de segundo orden.</p></div>
         <button class="button button-secondary reset-all" id="reset-all" type="button" aria-label="Restablecer todo"><svg class="icon"><use href="#i-reset"/></svg><span>Restablecer todo</span></button>
@@ -182,10 +197,71 @@
         </div>
       </section>
       <footer class="page-footer"><span>Hecho para aprender experimentando<span>.</span></span><a href="#laboratorio">Volver arriba <svg class="icon"><use href="#i-arrow-up"/></svg></a></footer>
+      </div>
+  <section id="filters-module" class="filters-module" role="tabpanel" aria-labelledby="module-filters-tab" hidden>
+    <section class="page-heading filter-page-heading" aria-labelledby="filter-page-title">
+      <div><div class="eyebrow"><span></span> LABORATORIO 02 <b> / </b> ELECTRÓNICA <span class="interactive-tag">INTERACTIVO</span></div><h1 id="filter-page-title">Filtros activos y pasivos<span>.</span></h1><p>Introduce una señal, elige un circuito y compara cómo cambian su amplitud, frecuencia y fase.</p></div>
+      <button class="button button-secondary reset-all" id="filter-reset" type="button" aria-label="Restablecer filtros"><svg class="icon"><use href="#i-reset"/></svg><span>Restablecer todo</span></button>
+    </section>
+
+    <section class="metrics filter-metrics" aria-label="Resultados del filtro">
+      <article class="metric"><div class="metric-icon spring-color"><svg class="icon"><use href="#i-wave"/></svg></div><div class="metric-content"><p>Frecuencia base <span>f₁</span></p><div><strong id="filter-metric-frequency">400</strong><span>Hz</span></div><small id="filter-metric-signal">Dos tonos · 400 y 1600 Hz</small></div></article>
+      <article class="metric"><div class="metric-icon frequency-color"><svg class="icon"><use href="#i-filter"/></svg></div><div class="metric-content"><p id="filter-cutoff-metric-label">Frecuencia de corte <span>f_c</span></p><div><strong id="filter-metric-cutoff">600</strong><span>Hz</span></div><small id="filter-metric-order">1.º orden · pasivo</small></div></article>
+      <article class="metric"><div class="metric-icon mass-color"><svg class="icon"><use href="#i-activity"/></svg></div><div class="metric-content"><p>Amplitud de salida <span>A</span></p><div><strong id="filter-metric-amplitude">0.50</strong><span>V</span></div><small id="filter-metric-amplitude-note">Componente dominante</small></div></article>
+      <article class="metric"><div class="metric-icon damper-color"><svg class="icon"><use href="#i-sliders"/></svg></div><div class="metric-content"><p>Dominante de salida <span>f</span></p><div><strong id="filter-metric-dominant">400</strong><span>Hz</span></div><small id="filter-metric-dominant-note">Entrada: 1600 Hz</small></div></article>
+    </section>
+
+    <div class="filter-workspace">
+      <div class="filter-visual-column">
+        <section class="panel filter-signal-panel" aria-labelledby="filter-signal-title">
+          <div class="panel-heading"><div class="panel-title"><span class="heading-icon"><svg class="icon"><use href="#i-activity"/></svg></span><div><h2 id="filter-signal-title">Entrada vs. salida</h2><p>Compara la señal antes y después del filtro.</p></div></div><div class="chart-actions"><div class="chart-tabs filter-chart-tabs" role="tablist" aria-label="Vista de la señal"><button class="chart-tab active" type="button" role="tab" aria-selected="true" data-filter-chart="time" aria-controls="filter-signal-chart">Tiempo</button><button class="chart-tab" type="button" role="tab" aria-selected="false" data-filter-chart="spectrum" aria-controls="filter-signal-chart">Espectro</button></div><button class="icon-button export-button" id="filter-export" type="button" title="Descargar datos del filtro en CSV" aria-label="Descargar datos del filtro en CSV"><svg class="icon"><use href="#i-download"/></svg></button></div></div>
+          <div class="filter-chart-area"><canvas id="filter-signal-chart" role="img" aria-label="Señales de entrada y salida frente al tiempo"></canvas><div class="chart-tooltip" id="filter-signal-tooltip" hidden></div></div>
+          <div class="filter-chart-footer"><div class="filter-legend"><span><i class="legend-dot filter-input-dot"></i>Entrada</span><span><i class="legend-dot filter-output-dot"></i>Salida</span></div><span id="filter-chart-caption">Tiempo · 3 ciclos de la frecuencia base</span></div>
+          <div class="filter-signal-summary"><span><i class="legend-dot filter-input-dot"></i><span id="filter-input-summary">Entrada: 1600 Hz · 1.00 V</span></span><svg class="icon"><use href="#i-arrow-right"/></svg><span><i class="legend-dot filter-output-dot"></i><span id="filter-output-summary">Salida: 400 Hz · 0.50 V</span></span></div>
+        </section>
+
+        <section class="panel filter-response-panel" aria-labelledby="filter-response-title">
+          <div class="panel-heading"><div class="panel-title"><span class="heading-icon"><svg class="icon"><use href="#i-filter"/></svg></span><div><h2 id="filter-response-title">Respuesta del filtro</h2><p>La curva muestra qué frecuencias pasan o se atenúan.</p></div></div><div class="chart-tabs filter-response-tabs" role="tablist" aria-label="Respuesta en frecuencia"><button class="chart-tab active" type="button" role="tab" aria-selected="true" data-filter-response="magnitude" aria-controls="filter-response-chart">Magnitud</button><button class="chart-tab" type="button" role="tab" aria-selected="false" data-filter-response="phase" aria-controls="filter-response-chart">Fase</button></div></div>
+          <div class="filter-response-area"><canvas id="filter-response-chart" role="img" aria-label="Respuesta en frecuencia del filtro, magnitud en decibeles"></canvas></div>
+          <div class="filter-chart-footer"><div class="filter-legend"><span><i class="legend-dot filter-response-dot"></i><span id="filter-response-legend">|H(f)| en dB</span></span><span><i class="legend-dash"></i><span id="filter-response-marker">f_c = 600 Hz</span></span></div><span id="filter-response-note">−3 dB en f_c</span></div>
+        </section>
+
+        <section class="panel filter-components-panel" aria-labelledby="filter-components-title"><div class="panel-heading"><div class="panel-title"><span class="heading-icon"><svg class="icon"><use href="#i-grid"/></svg></span><div><h2 id="filter-components-title">Componentes de la señal</h2><p>Amplitud y fase de cada frecuencia.</p></div></div><button class="text-button" id="filter-show-components" type="button" hidden>Ver todos</button></div><div class="filter-table-wrap"><table class="filter-table"><thead><tr><th>Frecuencia</th><th>Entrada</th><th>Salida</th><th>Ganancia</th><th>Fase</th></tr></thead><tbody id="filter-components-body"></tbody></table></div></section>
+      </div>
+
+      <div class="filter-controls-column">
+        <section class="panel filter-parameters-panel" aria-labelledby="filter-parameters-title"><div class="panel-heading"><div class="panel-title"><span class="heading-icon"><svg class="icon"><use href="#i-sliders"/></svg></span><div><h2 id="filter-parameters-title">Configura la señal y el filtro</h2><p>Los cambios se muestran en vivo.</p></div></div></div><div class="filter-parameter-body">
+          <div class="filter-field"><label for="filter-waveform">Señal de entrada</label><div class="filter-select-wrap"><select id="filter-waveform"><option value="sine">Seno puro</option><option value="square">Cuadrada</option><option value="triangle">Triangular</option><option value="mix" selected>Dos tonos</option></select><svg class="icon"><use href="#i-down"/></svg></div></div>
+          <div class="filter-field filter-number-field"><label for="filter-frequency" id="filter-frequency-label">Frecuencia f₁</label><div class="filter-input"><input id="filter-frequency" type="number" min="20" max="5000" step="1" value="400" aria-label="Frecuencia de la señal en hercios"><span>Hz</span></div></div><input class="range filter-range" id="filter-frequency-range" type="range" min="20" max="5000" step="1" value="400" aria-label="Frecuencia de la señal"><div class="range-labels"><span>20 Hz</span><span>5 kHz</span></div>
+          <div class="filter-field filter-number-field"><label for="filter-amplitude" id="filter-amplitude-label">Amplitud A₁</label><div class="filter-input"><input id="filter-amplitude" type="number" min="0" max="3" step="0.05" value="0.6" aria-label="Amplitud de la señal en voltios"><span>V</span></div></div><input class="range filter-range" id="filter-amplitude-range" type="range" min="0" max="3" step="0.05" value="0.6" aria-label="Amplitud de la señal"><div class="range-labels"><span>0 V</span><span>3 V</span></div>
+          <div class="filter-mix-fields" id="filter-mix-fields"><div class="filter-field filter-number-field"><label for="filter-second-frequency">Frecuencia f₂</label><div class="filter-input"><input id="filter-second-frequency" type="number" min="20" max="5000" step="1" value="1600" aria-label="Frecuencia del segundo tono en hercios"><span>Hz</span></div></div><div class="filter-field filter-number-field"><label for="filter-second-amplitude">Amplitud A₂</label><div class="filter-input"><input id="filter-second-amplitude" type="number" min="0" max="3" step="0.05" value="1" aria-label="Amplitud del segundo tono en voltios"><span>V</span></div></div></div>
+          <div class="filter-divider"></div>
+          <div class="filter-field"><label>Tipo de filtro</label><div class="filter-category" role="group" aria-label="Categoría del filtro"><button type="button" class="active" data-filter-category="passive" aria-pressed="true">Pasivo</button><button type="button" data-filter-category="active" aria-pressed="false">Activo</button></div></div>
+          <div class="filter-field"><label for="filter-select">Circuito</label><div class="filter-select-wrap"><select id="filter-select" aria-label="Circuito del filtro"><option value="rc-lp">RC · pasa bajos (1.º orden)</option><option value="rc-hp">RC · pasa altos (1.º orden)</option><option value="rlc-band">RLC · pasa banda (2.º orden)</option><option value="rlc-notch">RLC · elimina banda (2.º orden)</option></select><svg class="icon"><use href="#i-down"/></svg></div></div>
+          <div class="filter-field filter-number-field"><label for="filter-cutoff" id="filter-cutoff-label">Frecuencia de corte f_c</label><div class="filter-input"><input id="filter-cutoff" type="number" min="20" max="10000" step="1" value="600" aria-label="Frecuencia de corte o central del filtro"><span>Hz</span></div></div><input class="range filter-range" id="filter-cutoff-range" type="range" min="20" max="10000" step="1" value="600" aria-label="Frecuencia de corte o central"><div class="range-labels"><span>20 Hz</span><span>10 kHz</span></div>
+          <div class="filter-field filter-number-field" id="filter-q-field" hidden><label for="filter-q">Factor de calidad Q</label><div class="filter-input"><input id="filter-q" type="number" min="0.3" max="3" step="0.001" value="0.707" aria-label="Factor de calidad Q"><span>Q</span></div></div><input class="range filter-range" id="filter-q-range" type="range" min="0.3" max="3" step="0.001" value="0.707" aria-label="Factor de calidad" hidden><div class="range-labels" id="filter-q-labels" hidden><span>0.3</span><span>3</span></div>
+          <div class="filter-field filter-number-field" id="filter-gain-field" hidden><label for="filter-gain">Ganancia K</label><div class="filter-input"><input id="filter-gain" type="number" min="1" max="3" step="0.05" value="1.5" aria-label="Ganancia del amplificador"><span>×</span></div></div><input class="range filter-range" id="filter-gain-range" type="range" min="1" max="3" step="0.05" value="1.5" aria-label="Ganancia del amplificador" hidden><div class="range-labels" id="filter-gain-labels" hidden><span>1×</span><span>3×</span></div>
+          <button class="button button-primary filter-apply" id="filter-apply" type="button"><svg class="icon"><use href="#i-play"/></svg><span>Aplicar filtro</span></button><p class="filter-control-note" id="filter-control-note">Pasivos: RC y RLC. Sin fuente de alimentación.</p>
+        </div></section>
+
+        <section class="panel filter-circuit-panel" aria-labelledby="filter-circuit-title"><div class="panel-heading"><div class="panel-title"><span class="heading-icon"><svg class="icon"><use href="#i-filter"/></svg></span><div><h2 id="filter-circuit-title">Circuito seleccionado</h2><p id="filter-circuit-subtitle">RC · pasa bajos</p></div></div><span class="filter-circuit-badge" id="filter-circuit-badge">PASIVO</span></div><svg id="filter-circuit" class="filter-circuit" viewBox="0 0 420 195" role="img" aria-label="Esquema del filtro RC pasa bajos"></svg><p class="filter-circuit-note" id="filter-circuit-note">R ≈ 2.65 kΩ · C = 100 nF</p></section>
+      </div>
+    </div>
+
+    <section class="panel filter-insight" aria-labelledby="filter-insight-title"><span class="insight-icon"><svg class="icon"><use href="#i-bulb"/></svg></span><div><p>¿QUÉ ESTÁ PASANDO?</p><h2 id="filter-insight-title">El filtro favorece las frecuencias bajas.</h2><p id="filter-insight-text">La frecuencia dominante de salida puede cambiar si la señal tiene varios tonos.</p></div><a href="#filtros-teoria">Ver teoría <svg class="icon"><use href="#i-arrow-right"/></svg></a></section>
+
+    <section class="learn-section filter-theory" id="filtros-teoria" aria-labelledby="filter-theory-title"><div class="learn-heading"><div><div class="eyebrow"><span></span> DETRÁS DEL FILTRO</div><h2 id="filter-theory-title">Describe, clasifica y compara<span>.</span></h2></div><p>Un filtro selecciona frecuencias; no crea nuevas en un sistema lineal.</p></div><div class="learn-grid filter-learn-grid">
+      <article class="panel filter-equations-panel"><div class="panel-heading"><div class="panel-title"><span class="heading-icon"><svg class="icon"><use href="#i-book"/></svg></span><div><h2>Ecuaciones del filtro</h2><p id="filter-equation-name">RC pasa bajos</p></div></div><span class="section-index">01 / 03</span></div><div class="filter-theory-content"><p id="filter-theory-description">Deja pasar las frecuencias bajas y atenúa las altas.</p><div class="main-equation filter-equation" id="filter-equation">H(s) = 1 / (1 + sRC)</div><div class="formula-grid"><div><span>Frecuencia característica</span><strong id="filter-frequency-formula">f_c = 1 / (2πRC)</strong></div><div><span>Ganancia y fase</span><strong>|H| = Aout/Ain · φ = ∠H</strong></div></div><details class="equation-details"><summary>Ver cómo se interpreta <svg class="icon"><use href="#i-down"/></svg></summary><div><p><strong>Magnitud:</strong> |H(f)| indica cuánto se multiplica la amplitud de cada componente. En dB: 20 log₁₀|H|.</p><p><strong>Fase:</strong> φ(f) indica el desplazamiento angular. En tiempo, el retraso de fase es −φ/(360°f).</p><p><strong>Frecuencia:</strong> una senoide pura conserva su frecuencia. En una mezcla, la frecuencia dominante puede cambiar si el filtro atenúa más algunos tonos.</p><p><strong>Orden:</strong> un polo produce una pendiente asintótica de 20 dB/década; dos polos, 40 dB/década.</p></div></details></div></article>
+      <article class="panel filter-classification-panel"><div class="panel-heading"><div class="panel-title"><span class="heading-icon"><svg class="icon"><use href="#i-grid"/></svg></span><div><h2>Cómo se clasifican</h2><p>Por energía, respuesta y orden.</p></div></div><span class="section-index">02 / 03</span></div><div class="filter-theory-content"><div class="filter-class-row"><span class="filter-class-badge passive">PASIVOS</span><p><strong>R, L y C.</strong> No necesitan alimentación. En estos circuitos ideales, la ganancia máxima es 1.</p></div><div class="filter-class-row"><span class="filter-class-badge active">ACTIVOS</span><p><strong>Op-amp.</strong> Necesitan alimentación y pueden amplificar. Aquí solo se incluyen RC con op-amp y Sallen-Key.</p></div><div class="filter-types"><span>Pasa bajos</span><span>Pasa altos</span><span>Pasa banda</span><span>Elimina banda</span></div><p class="filter-class-note"><strong>1.º orden:</strong> RC simple. <strong>2.º orden:</strong> RLC o Sallen-Key. Q controla la selectividad o resonancia.</p></div></article>
+      <article class="panel filter-history-panel" id="filtros-historia"><div class="panel-heading"><div class="panel-title"><span class="heading-icon"><svg class="icon"><use href="#i-clock"/></svg></span><div><h2>Una breve historia</h2><p>De las redes RC a los filtros activos.</p></div></div><span class="section-index">03 / 03</span></div><div class="filter-theory-content"><ol class="timeline"><li><span class="timeline-dot"></span><time>1900s</time><div><strong>Telefonía y redes pasivas</strong><p>Las redes RC y RLC ayudaron a separar bandas de voz y eliminar interferencias.</p></div></li><li><span class="timeline-dot"></span><time>1955</time><div><strong>Sallen y Key</strong><p>R. P. Sallen y E. L. Key publicaron una forma práctica de diseñar filtros activos RC de segundo orden.</p></div></li><li><span class="timeline-dot"></span><time>Hoy</time><div><strong>Audio, sensores y comunicaciones</strong><p>Los filtros eliminan ruido, separan bandas y preparan señales antes de digitalizarlas.</p></div></li></ol></div></article>
+    </div></section>
+    <footer class="page-footer"><span>Hecho para aprender experimentando<span>.</span></span><a href="#filtros">Volver arriba <svg class="icon"><use href="#i-arrow-up"/></svg></a></footer>
+  </section>
     </main>
   </div>
 
   <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-title"><div class="guide-header"><div><span class="eyebrow"><span></span> GUÍA RÁPIDA</span><h2 id="guide-title">Experimenta sin miedo<span>.</span></h2></div><button class="icon-button" id="close-guide" type="button" aria-label="Cerrar guía"><svg class="icon"><use href="#i-close"/></svg></button></div><p>Este laboratorio modela una masa que se mueve horizontalmente, sin fricción con el suelo. Los resortes y amortiguadores están conectados en paralelo.</p><ol><li><span>01</span><div><strong>Da el primer empuje</strong><p>Pulsa «Empujar masa» o arrastra el bloque y suéltalo. También puedes enfocar la masa y usar las flechas del teclado.</p></div></li><li><span>02</span><div><strong>Cambia una sola cosa</strong><p>Ajusta m, k o c. Agrega elementos y compara la frecuencia y el tiempo que tarda en detenerse.</p></div></li><li><span>03</span><div><strong>Observa y compara</strong><p>Alterna entre posición, velocidad y energía. Prueba los casos «Oscilante», «Crítico» y «Suave».</p></div></li></ol><button class="button button-primary guide-done" id="guide-done" type="button">¡A experimentar! <svg class="icon"><use href="#i-arrow-right"/></svg></button></dialog>
+  <dialog class="guide-dialog" id="filter-guide-dialog" aria-labelledby="filter-guide-title"><div class="guide-header"><div><span class="eyebrow"><span></span> GUÍA DE FILTROS</span><h2 id="filter-guide-title">Observa lo que deja pasar<span>.</span></h2></div><button class="icon-button" id="close-filter-guide" type="button" aria-label="Cerrar guía de filtros"><svg class="icon"><use href="#i-close"/></svg></button></div><p>Los filtros de este módulo son lineales e ideales. La salida se calcula en régimen permanente para cada componente de la señal.</p><ol><li><span>01</span><div><strong>Elige una señal</strong><p>Usa un seno, una cuadrada, una triangular o dos tonos. En «Dos tonos» puedes comparar cuál frecuencia domina antes y después.</p></div></li><li><span>02</span><div><strong>Selecciona el circuito</strong><p>Pasivos: RC y RLC. Activos: RC con op-amp y Sallen-Key. Ajusta la frecuencia característica, Q o la ganancia cuando estén disponibles.</p></div></li><li><span>03</span><div><strong>Compara amplitud y frecuencia</strong><p>Alterna entre Tiempo y Espectro. Una senoide conserva su frecuencia; una mezcla puede cambiar su frecuencia dominante.</p></div></li></ol><button class="button button-primary guide-done" id="filter-guide-done" type="button">¡A filtrar! <svg class="icon"><use href="#i-arrow-right"/></svg></button></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden><svg class="icon"><use href="#i-check"/></svg><span></span></div>
   <noscript><div class="noscript">Activa JavaScript para usar el simulador interactivo. Las ecuaciones y la historia siguen disponibles.</div></noscript>
   <script>
@@ -272,6 +348,535 @@
 });
 
 ;
+/* Filtros analógicos lineales de primer y segundo orden. Sin dependencias. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.OscilaFilters = api;
+})(typeof globalThis === 'object' ? globalThis : this, function () {
+  'use strict';
+
+  const FILTERS = Object.freeze({
+    'rc-lp': { name: 'RC pasa bajos', short: 'RC · pasa bajos', category: 'passive', kind: 'lowpass', order: 1, q: false, gain: false, frequency: 'cutoff', formula: 'H(s) = 1 / (1 + sRC)', frequencyFormula: 'f_c = 1 / (2πRC)', description: 'Deja pasar las frecuencias bajas y atenúa las altas. Tiene un polo y una caída asintótica de −20 dB por década.', components: 'Un resistor y un capacitor; no requiere alimentación.' },
+    'rc-hp': { name: 'RC pasa altos', short: 'RC · pasa altos', category: 'passive', kind: 'highpass', order: 1, q: false, gain: false, frequency: 'cutoff', formula: 'H(s) = sRC / (1 + sRC)', frequencyFormula: 'f_c = 1 / (2πRC)', description: 'Bloquea la componente continua y atenúa las frecuencias bajas. La pendiente de entrada es de +20 dB por década.', components: 'Un capacitor en serie y un resistor a tierra; no requiere alimentación.' },
+    'rlc-band': { name: 'RLC pasa banda', short: 'RLC · pasa banda', category: 'passive', kind: 'bandpass', order: 2, q: true, gain: false, frequency: 'center', formula: 'H(s) = sRC / (s²LC + sRC + 1)', frequencyFormula: 'f₀ = 1 / (2π√(LC)) · Q = ω₀L/R', description: 'Selecciona una banda alrededor de f₀. La salida se toma sobre R; el pico ideal es 1 y el ancho de banda es f₀/Q.', components: 'Resistor, inductor y capacitor en serie; salida sobre R.' },
+    'rlc-notch': { name: 'RLC elimina banda', short: 'RLC · elimina banda', category: 'passive', kind: 'notch', order: 2, q: true, gain: false, frequency: 'center', formula: 'H(s) = (s²LC + 1) / (s²LC + sRC + 1)', frequencyFormula: 'f₀ = 1 / (2π√(LC)) · Q = ω₀L/R', description: 'Atenúa una banda estrecha alrededor de f₀ y deja pasar las frecuencias alejadas. En el modelo ideal, la salida es cero en f₀.', components: 'R en serie y LC a tierra; la salida se toma en el nodo entre R y LC.' },
+    'active-lp': { name: 'Activo simple pasa bajos', short: 'RC + op-amp · pasa bajos', category: 'active', kind: 'lowpass', order: 1, q: false, gain: true, frequency: 'cutoff', formula: 'H(s) = K / (1 + sRC)', frequencyFormula: 'f_c = 1 / (2πRC) · K = 1 + Rf/Rg', description: 'Un RC pasa bajos seguido de un amplificador no inversor. El op-amp aísla la carga y permite ganancia K mayor que uno.', components: 'RC de primer orden y un op-amp no inversor; requiere alimentación.' },
+    'active-hp': { name: 'Activo simple pasa altos', short: 'RC + op-amp · pasa altos', category: 'active', kind: 'highpass', order: 1, q: false, gain: true, frequency: 'cutoff', formula: 'H(s) = K sRC / (1 + sRC)', frequencyFormula: 'f_c = 1 / (2πRC) · K = 1 + Rf/Rg', description: 'Un RC pasa altos seguido de un amplificador no inversor. Bloquea DC y puede amplificar las frecuencias altas.', components: 'RC de primer orden y un op-amp no inversor; requiere alimentación.' },
+    'sallen-lp': { name: 'Sallen-Key pasa bajos', short: 'Sallen-Key · pasa bajos', category: 'active', kind: 'lowpass', order: 2, q: true, gain: true, frequency: 'natural', formula: 'H(s) = Kω₀² / (s² + (ω₀/Q)s + ω₀²)', frequencyFormula: 'f₀ = 1/(2π√(R1R2C1C2)) · K = 1 + Rf/Rg', description: 'Filtro activo de segundo orden con realimentación positiva. Q controla el pico cercano a f₀; Q = 0.707 da una respuesta Butterworth normalizada.', components: 'Dos resistores, dos capacitores y un op-amp no inversor; R/C fijan f₀ y Q.' },
+    'sallen-hp': { name: 'Sallen-Key pasa altos', short: 'Sallen-Key · pasa altos', category: 'active', kind: 'highpass', order: 2, q: true, gain: true, frequency: 'natural', formula: 'H(s) = K s² / (s² + (ω₀/Q)s + ω₀²)', frequencyFormula: 'f₀ = 1/(2π√(R1R2C1C2)) · K = 1 + Rf/Rg', description: 'Versión pasa altos del Sallen-Key. Tiene dos polos y una pendiente de +40 dB por década en bajas frecuencias.', components: 'Dos capacitores, dos resistores y un op-amp no inversor; R/C fijan f₀ y Q.' }
+  });
+
+  const DEFAULTS = Object.freeze({ waveform: 'mix', frequency: 400, amplitude: 0.6, secondFrequency: 1600, secondAmplitude: 1, category: 'passive', filter: 'rc-lp', cutoff: 600, q: 0.707, gain: 1.5 });
+  const LIMITS = Object.freeze({ frequency: [20, 5000], amplitude: [0, 3], secondFrequency: [20, 5000], secondAmplitude: [0, 3], cutoff: [20, 10000], q: [0.3, 3], gain: [1, 3] });
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+  function divide(a, b) {
+    const denominator = b.re * b.re + b.im * b.im;
+    if (denominator < 1e-30) return { re: 0, im: 0 };
+    return { re: (a.re * b.re + a.im * b.im) / denominator, im: (a.im * b.re - a.re * b.im) / denominator };
+  }
+
+  function transfer(filter, frequency, options = {}) {
+    const info = FILTERS[filter] || FILTERS['rc-lp'];
+    const f = Math.max(0, Number(frequency) || 0);
+    const fc = Math.max(0.001, Number(options.cutoff) || DEFAULTS.cutoff);
+    const q = Math.max(0.01, Number(options.q) || DEFAULTS.q);
+    const gain = info.gain ? Math.max(0, Number(options.gain) || DEFAULTS.gain) : 1;
+    const x = f / fc;
+    if (filter === 'rc-lp' || filter === 'active-lp') return divide({ re: gain, im: 0 }, { re: 1, im: x });
+    if (filter === 'rc-hp' || filter === 'active-hp') return divide({ re: 0, im: gain * x }, { re: 1, im: x });
+    const denominator = { re: 1 - x * x, im: x / q };
+    if (filter === 'sallen-lp') return divide({ re: gain, im: 0 }, denominator);
+    if (filter === 'sallen-hp') return divide({ re: -gain * x * x, im: 0 }, denominator);
+    if (filter === 'rlc-band') return divide({ re: 0, im: x / q }, denominator);
+    if (filter === 'rlc-notch') return divide({ re: 1 - x * x, im: 0 }, denominator);
+    return divide({ re: 1, im: 0 }, { re: 1, im: x });
+  }
+
+  function magnitude(value) { return Math.hypot(value.re, value.im); }
+  function phase(value) { return Math.atan2(value.im, value.re) * 180 / Math.PI; }
+  function decibels(value) { return value <= 1e-12 ? -120 : 20 * Math.log10(value); }
+
+  function response(filter, frequency, options = {}) {
+    const h = transfer(filter, frequency, options);
+    const mag = magnitude(h);
+    return { ...h, magnitude: mag, phase: phase(h), db: decibels(mag) };
+  }
+
+  function signalComponents(config) {
+    const f = Math.max(0.001, Number(config.frequency) || DEFAULTS.frequency);
+    const a = Math.max(0, Number(config.amplitude) || 0);
+    if (config.waveform === 'mix') {
+      const secondFrequency = Math.max(0.001, Number(config.secondFrequency) || DEFAULTS.secondFrequency);
+      const secondAmplitude = Math.max(0, Number(config.secondAmplitude) || 0);
+      if (f === secondFrequency) return a + secondAmplitude > 0 ? [{ frequency: f, amplitude: a + secondAmplitude, phase: 0, label: 'Tonos 1 y 2', harmonic: 1 }] : [];
+      return [
+        { frequency: f, amplitude: a, phase: 0, label: 'Tono 1', harmonic: 1 },
+        { frequency: secondFrequency, amplitude: secondAmplitude, phase: 0, label: 'Tono 2', harmonic: 1 }
+      ].filter(component => component.amplitude > 0);
+    }
+    if (config.waveform === 'square' || config.waveform === 'triangle') {
+      const components = [];
+      for (let n = 1; n <= 17; n += 2) {
+        const coefficient = config.waveform === 'square' ? 4 / (Math.PI * n) : 8 * ((n - 1) / 2 % 2 === 0 ? 1 : -1) / (Math.PI * Math.PI * n * n);
+        components.push({ frequency: f * n, amplitude: Math.abs(a * coefficient), phase: coefficient < 0 ? Math.PI : 0, label: `${n}.º armónico`, harmonic: n });
+      }
+      return components.filter(component => component.amplitude > 0);
+    }
+    return a > 0 ? [{ frequency: f, amplitude: a, phase: 0, label: 'Fundamental', harmonic: 1 }] : [];
+  }
+
+  function outputComponents(config) {
+    return signalComponents(config).map(component => {
+      const result = response(config.filter, component.frequency, config);
+      return { ...component, inputAmplitude: component.amplitude, outputAmplitude: component.amplitude * result.magnitude, gain: result.magnitude, gainDb: result.db, phaseShift: result.phase, outputPhase: component.phase + result.phase * Math.PI / 180 };
+    });
+  }
+
+  function dominant(components, field = 'amplitude') {
+    if (!components.length) return null;
+    const best = components.reduce((best, component) => component[field] > best[field] + 1e-12 ? component : component[field] === best[field] && component.frequency < best.frequency ? component : best);
+    return best[field] > 1e-12 ? best : null;
+  }
+
+  function sample(components, time, output = false) {
+    return components.reduce((sum, component) => {
+      const amplitude = output ? component.outputAmplitude : component.inputAmplitude ?? component.amplitude;
+      const phase = output ? component.outputPhase : component.phase;
+      return sum + amplitude * Math.sin(2 * Math.PI * component.frequency * time + phase);
+    }, 0);
+  }
+
+  function componentValues(filter, config) {
+    const fc = config.cutoff;
+    if (filter.startsWith('rc-') || filter.startsWith('active-')) {
+      const c = 100e-9, r = 1 / (2 * Math.PI * fc * c);
+      const rg = 10000, rf = (config.gain - 1) * rg;
+      return { r, c, rg, rf };
+    }
+    if (filter.startsWith('rlc-')) {
+      const c = 1e-6, l = 1 / ((2 * Math.PI * fc) ** 2 * c), r = Math.sqrt(l / c) / config.q;
+      return { r, c, l };
+    }
+    const r = 10000, c = 1 / (2 * Math.PI * fc * r);
+    const gain = config.gain, q = config.q;
+    const factor = 4 * q / (1 + Math.sqrt(1 + 8 * q * q * (gain - 1)));
+    const rg = 10000, rf = (gain - 1) * rg;
+    if (filter === 'sallen-lp') return { r1: r, r2: r, c1: c * factor, c2: c / factor, rg, rf };
+    return { r1: r / factor, r2: r * factor, c1: c, c2: c, rg, rf };
+  }
+
+  return { FILTERS, DEFAULTS, LIMITS, clamp, transfer, magnitude, phase, decibels, response, signalComponents, outputComponents, dominant, sample, componentValues };
+});
+
+;
+(() => {
+  'use strict';
+  const F = window.OscilaFilters;
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => Array.from(document.querySelectorAll(selector));
+  if (!F || !$('#filters-module')) return;
+  const config = { ...F.DEFAULTS };
+  const signalCanvas = $('#filter-signal-chart');
+  const responseCanvas = $('#filter-response-chart');
+  const signalCtx = signalCanvas.getContext('2d');
+  const responseCtx = responseCanvas.getContext('2d');
+  const tooltip = $('#filter-signal-tooltip');
+  let signalMode = 'time';
+  let responseMode = 'magnitude';
+  let showAllComponents = false;
+  let signalGeometry = null;
+  let toastTimer = 0;
+  let applyTimer = 0;
+
+  const format = (value, digits = 2) => Number.isFinite(value) ? (Math.abs(value) < 0.5 * 10 ** -digits ? 0 : value).toFixed(digits) : '—';
+  const compact = (value, digits = 2) => Number.isFinite(value) ? Number(value.toFixed(digits)).toString() : '—';
+  const hz = value => value >= 1000 ? `${compact(value / 1000, 2)} kHz` : `${compact(value, 0)} Hz`;
+  const signed = (value, digits = 2) => `${value >= 0 ? '+' : '−'}${format(Math.abs(value), digits)}`;
+  const info = () => F.FILTERS[config.filter];
+
+  function notify(message) {
+    const toast = $('#toast');
+    toast.querySelector('span').textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+  }
+
+  function updateRange(key) {
+    const range = $(`#filter-${key}-range`);
+    const number = $(`#filter-${key}`);
+    if (!range || !number) return;
+    const value = config[key];
+    range.value = value;
+    if (document.activeElement !== number) number.value = key === 'q' ? format(value, 3) : compact(value, 2);
+    const percentage = (value - Number(range.min)) / (Number(range.max) - Number(range.min)) * 100;
+    range.style.setProperty('--fill', `${percentage}%`);
+  }
+
+  function updateOptions() {
+    const select = $('#filter-select');
+    const options = Object.entries(F.FILTERS).filter(([, item]) => item.category === config.category);
+    if (!options.some(([key]) => key === config.filter)) config.filter = options[0][0];
+    select.replaceChildren();
+    options.forEach(([key, item]) => {
+      const option = document.createElement('option');
+      option.value = key; option.textContent = `${item.short} (${item.order}.º orden)`;
+      select.append(option);
+    });
+    select.value = config.filter;
+    $$('[data-filter-category]').forEach(button => {
+      const active = button.dataset.filterCategory === config.category;
+      button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function updateControls() {
+    $('#filter-waveform').value = config.waveform;
+    updateOptions();
+    ['frequency', 'amplitude', 'cutoff', 'q', 'gain'].forEach(updateRange);
+    const secondFrequency = $('#filter-second-frequency');
+    const secondAmplitude = $('#filter-second-amplitude');
+    if (document.activeElement !== secondFrequency) secondFrequency.value = compact(config.secondFrequency, 0);
+    if (document.activeElement !== secondAmplitude) secondAmplitude.value = compact(config.secondAmplitude, 2);
+    const mix = config.waveform === 'mix';
+    $('#filter-mix-fields').hidden = !mix;
+    $('#filter-frequency-label').textContent = mix ? 'Frecuencia f₁' : 'Frecuencia f';
+    $('#filter-amplitude-label').textContent = mix ? 'Amplitud A₁' : 'Amplitud A';
+    const filter = info();
+    ['filter-q-field', 'filter-q-range', 'filter-q-labels'].forEach(id => { $(`#${id}`).hidden = !filter.q; });
+    ['filter-gain-field', 'filter-gain-range', 'filter-gain-labels'].forEach(id => { $(`#${id}`).hidden = !filter.gain; });
+    $('#filter-cutoff-label').textContent = filter.frequency === 'center' ? 'Frecuencia central f₀' : filter.frequency === 'natural' ? 'Frecuencia natural f₀' : 'Frecuencia de corte f_c';
+    $('#filter-control-note').textContent = config.category === 'passive' ? 'Pasivos: RC y RLC. Sin fuente de alimentación.' : 'Activos: solo RC con op-amp y Sallen-Key. Requieren alimentación.';
+  }
+
+  function setConfig(key, value) {
+    if (!Number.isFinite(value)) return;
+    const limits = F.LIMITS[key];
+    if (limits) value = F.clamp(value, limits[0], limits[1]);
+    if (key === 'frequency' || key === 'secondFrequency' || key === 'cutoff') value = Math.round(value);
+    if (key === 'q' || key === 'gain' || key === 'amplitude' || key === 'secondAmplitude') value = Number(value.toFixed(3));
+    config[key] = value;
+    render();
+  }
+
+  function formatComponent(value) {
+    if (value >= 1000) return `${compact(value / 1000, 2)} kΩ`;
+    return `${compact(value, 0)} Ω`;
+  }
+
+  function formatInductor(value) {
+    return value >= 1 ? `${compact(value, 2)} H` : `${compact(value * 1000, 1)} mH`;
+  }
+  function formatCapacitor(value) {
+    return value >= 1e-6 ? `${compact(value * 1e6, 2)} µF` : `${compact(value * 1e9, 2)} nF`;
+  }
+  function sampleCount(components) {
+    const highest = Math.max(config.frequency, ...components.map(component => component.frequency));
+    return Math.max(900, Math.min(24000, Math.ceil(3 * highest / config.frequency * 24)));
+  }
+
+  function circuitText(x, y, text, extra = '') { return `<text x="${x}" y="${y}" text-anchor="middle" ${extra}>${text}</text>`; }
+  function wire(path, extra = '') { return `<path class="circuit-wire" d="${path}" ${extra}/>`; }
+  function ground(x, y) { return `<path class="circuit-ground" d="M${x} ${y}v10m-10 0h20m-16 4h12m-8 4h4"/>`; }
+  function resistorH(x, y, label) { return `${wire(`M${x - 12} ${y}H${x}`)}<path class="circuit-resistor" d="M${x} ${y}l5-7 8 14 8-14 8 14 8-14 8 14 5-7"/>${wire(`M${x + 50} ${y}H${x + 62}`)}${circuitText(x + 25, y - 15, label)}`; }
+  function capacitorH(x, y, label) { return `${wire(`M${x - 12} ${y}H${x + 15}`)}<path class="circuit-capacitor" d="M${x + 15} ${y - 13}v26m12-26v26"/>${wire(`M${x + 27} ${y}H${x + 48}`)}${circuitText(x + 21, y - 18, label)}`; }
+  function inductorH(x, y, label) { return `${wire(`M${x - 12} ${y}H${x}`)}<path class="circuit-inductor" d="M${x} ${y}c0-12 10-12 10 0s10 12 10 0 10-12 10 0 10 12 10 0 10-12 10 0"/>${wire(`M${x + 50} ${y}H${x + 62}`)}${circuitText(x + 25, y - 15, label)}`; }
+  function resistorV(x, y, label, offset = 23) { return `${wire(`M${x} ${y - 10}V${y}`)}<path class="circuit-resistor" d="M${x} ${y}l-7 5 14 8-14 8 14 8-14 8 7 5"/>${wire(`M${x} ${y + 42}V${y + 52}`)}${circuitText(x + offset, y + 23, label)}`; }
+  function capacitorV(x, y, label) { return `${wire(`M${x} ${y - 10}V${y + 12}`)}<path class="circuit-capacitor" d="M${x - 13} ${y + 12}h26m-26 12h26"/>${wire(`M${x} ${y + 24}V${y + 44}`)}${circuitText(x + 23, y + 21, label)}`; }
+  function inductorV(x, y, label) { return `${wire(`M${x} ${y - 10}V${y}`)}<path class="circuit-inductor" d="M${x} ${y}c-12 0-12 10 0 10s12 10 0 10-12 10 0 10 12 10 0 10"/>${wire(`M${x} ${y + 40}V${y + 50}`)}${circuitText(x + 23, y + 23, label)}`; }
+  function opamp(x, y) { return `<path class="circuit-opamp" d="M${x} ${y - 32}l62 32-62 32Z"/>${circuitText(x + 12, y - 13, '−')}${circuitText(x + 12, y + 18, '+')}${wire(`M${x + 62} ${y}H${x + 84}`)}`; }
+
+  function circuitMarkup() {
+    const start = `${circuitText(27, 57, 'Vin', 'class="circuit-caption"')}${wire('M38 75H78')}`;
+    const output = `${wire('M305 75H365')}${circuitText(382, 57, 'Vout', 'class="circuit-caption"')}<circle cx="365" cy="75" r="3" fill="#65e8c3"/>`;
+    if (config.filter === 'rc-lp') return `${start}${resistorH(90, 75, 'R')}${wire('M152 75H305')}${capacitorV(220, 95, 'C')}${wire('M220 75V85M220 139V155')}${ground(220, 155)}${output}`;
+    if (config.filter === 'rc-hp') return `${start}${capacitorH(90, 75, 'C')}${wire('M138 75H305')}${resistorV(220, 95, 'R')}${wire('M220 75V85M220 147V155')}${ground(220, 155)}${output}`;
+    if (config.filter === 'rlc-band') return `${start}${inductorH(90, 75, 'L')}${capacitorH(170, 75, 'C')}${wire('M152 75H158M218 75H305')}${resistorV(280, 95, 'R')}${wire('M280 75V85M280 147V155')}${ground(280, 155)}${output}`;
+    if (config.filter === 'rlc-notch') return `${start}${resistorH(90, 75, 'R')}${wire('M152 75H305')}${inductorV(220, 85, 'L')}${capacitorV(220, 128, 'C')}${wire('M220 172V174')}${ground(220, 174)}${output}`;
+    if (config.filter === 'active-lp' || config.filter === 'active-hp') {
+      const network = config.filter === 'active-lp' ? `${resistorH(70, 95, 'R')}${wire('M132 95H180')}${capacitorV(180, 112, 'C')}${wire('M180 95V102M180 156V165')}${ground(180, 165)}` : `${capacitorH(70, 95, 'C')}${wire('M118 95H180')}${resistorV(180, 112, 'R')}${wire('M180 95V102M180 164V165')}${ground(180, 165)}`;
+      return `${circuitText(25, 77, 'Vin', 'class="circuit-caption"')}${wire('M38 95H58')}${network}${wire('M180 95H195V150H245V98')}${opamp(245, 80)}${wire('M245 62H220V35H258M332 35H355V80')}${resistorH(270, 35, 'Rf')}${wire('M220 62V65')}${resistorV(220, 75, 'Rg', -23)}${ground(220, 127)}${circuitText(388, 62, 'Vout', 'class="circuit-caption"')}${wire('M329 80H365')}<circle cx="365" cy="80" r="3" fill="#65e8c3"/>`;
+    }
+    if (config.filter === 'sallen-lp' || config.filter === 'sallen-hp') {
+      const low = config.filter === 'sallen-lp';
+      const first = low ? resistorH(65, 80, 'R1') : capacitorH(65, 80, 'C1');
+      const second = low ? resistorH(145, 80, 'R2') : capacitorH(145, 80, 'C2');
+      const shunt = low ? capacitorV(235, 105, 'C2') : resistorV(235, 105, 'R2');
+      const feedback = low ? capacitorH(140, 25, 'C1') : resistorH(140, 25, 'R1');
+      return `${circuitText(22, 62, 'Vin', 'class="circuit-caption"')}${wire('M32 80H53')}${first}${wire(low ? 'M127 80H133' : 'M113 80H133')}${second}${wire(low ? 'M207 80H235V95M235 80H250V150H285V98' : 'M193 80H235V95M235 80H250V150H285V98')}${shunt}${wire(low ? 'M235 149V165' : 'M235 157V165')}${ground(235, 165)}${wire('M130 80V25H128')}${feedback}${wire(low ? 'M188 25H390V80' : 'M202 25H390V80')}${opamp(285, 80)}${wire('M285 62H270V45H288M362 45H375V80')}${resistorH(300, 45, 'Rf')}${wire('M270 62V65')}${resistorV(270, 75, 'Rg', -23)}${ground(270, 127)}${wire('M369 80H390')}${circuitText(404, 62, 'Vout', 'class="circuit-caption"')}<circle cx="385" cy="80" r="3" fill="#65e8c3"/>`;
+    }
+    return '';
+  }
+
+  function updateCircuit() {
+    const filter = info();
+    $('#filter-circuit').innerHTML = circuitMarkup();
+    $('#filter-circuit').setAttribute('aria-label', `Esquema del filtro ${filter.name}`);
+    $('#filter-circuit-subtitle').textContent = filter.short;
+    $('#filter-circuit-badge').textContent = filter.category === 'active' ? 'ACTIVO' : 'PASIVO';
+    $('#filter-circuit-badge').classList.toggle('active', filter.category === 'active');
+    const values = F.componentValues(config.filter, config);
+    if (config.filter.startsWith('rc-')) $('#filter-circuit-note').textContent = `R ≈ ${formatComponent(values.r)} · C = 100 nF`;
+    else if (config.filter.startsWith('rlc-')) $('#filter-circuit-note').textContent = `R ≈ ${formatComponent(values.r)} · L ≈ ${formatInductor(values.l)} · C = 1 µF`;
+    else if (config.filter.startsWith('active-')) $('#filter-circuit-note').textContent = `R ≈ ${formatComponent(values.r)} · C = 100 nF · Rg = 10 kΩ · Rf = ${formatComponent(values.rf)}`;
+    else if (config.filter === 'sallen-lp') $('#filter-circuit-note').textContent = `R1 = R2 = ${formatComponent(values.r1)} · C1 = ${formatCapacitor(values.c1)} · C2 = ${formatCapacitor(values.c2)}\nRg = ${formatComponent(values.rg)} · Rf = ${formatComponent(values.rf)} · Q = ${format(config.q, 3)}`;
+    else $('#filter-circuit-note').textContent = `C1 = C2 = ${formatCapacitor(values.c1)} · R1 = ${formatComponent(values.r1)} · R2 = ${formatComponent(values.r2)}\nRg = ${formatComponent(values.rg)} · Rf = ${formatComponent(values.rf)} · Q = ${format(config.q, 3)}`;
+  }
+
+  function updateMetrics() {
+    const components = F.outputComponents(config);
+    const input = F.dominant(components, 'inputAmplitude');
+    const output = F.dominant(components, 'outputAmplitude');
+    const filter = info();
+    $('#filter-metric-frequency').textContent = compact(config.frequency, 0);
+    $('#filter-metric-cutoff').textContent = compact(config.cutoff, 0);
+    $('#filter-metric-amplitude').textContent = output ? format(output.outputAmplitude, 2) : '0.00';
+    $('#filter-metric-dominant').textContent = output ? compact(output.frequency, 0) : '—';
+    $('#filter-metric-amplitude-note').textContent = output ? `Componente de ${hz(output.frequency)}` : 'Sin señal';
+    $('#filter-metric-dominant-note').textContent = input ? `Entrada: ${hz(input.frequency)}` : 'Entrada: sin señal';
+    $('#filter-metric-order').textContent = `${filter.order}.º orden · ${filter.category === 'active' ? 'activo' : 'pasivo'}`;
+    $('#filter-cutoff-metric-label').innerHTML = filter.frequency === 'center' ? 'Frecuencia central <span>f₀</span>' : filter.frequency === 'natural' ? 'Frecuencia natural <span>f₀</span>' : 'Frecuencia de corte <span>f_c</span>';
+    const waveformName = { sine: 'Seno puro', square: 'Cuadrada', triangle: 'Triangular', mix: 'Dos tonos' }[config.waveform];
+    $('#filter-metric-signal').textContent = config.waveform === 'mix' ? `Dos tonos · ${hz(config.frequency)} y ${hz(config.secondFrequency)}` : `${waveformName}${components.length > 1 ? ` · ${components.length} armónicos` : ''}`;
+    $('#filter-input-summary').textContent = input ? `Entrada: ${hz(input.frequency)} · ${format(input.inputAmplitude)} V` : 'Entrada: sin señal';
+    $('#filter-output-summary').textContent = output ? `Salida: ${hz(output.frequency)} · ${format(output.outputAmplitude)} V` : 'Salida: sin señal';
+    $('#filter-response-marker').textContent = `${filter.frequency === 'cutoff' ? 'f_c' : 'f₀'} = ${hz(config.cutoff)}`;
+    $('#filter-response-note').textContent = filter.order === 1 ? '−3 dB en f_c' : filter.kind === 'bandpass' || filter.kind === 'notch' ? `BW ≈ ${hz(config.cutoff / config.q)}` : `Q = ${format(config.q, 3)}`;
+    $('#filter-equation-name').textContent = filter.name;
+    $('#filter-theory-description').textContent = filter.description;
+    $('#filter-equation').textContent = filter.formula;
+    $('#filter-frequency-formula').textContent = filter.frequencyFormula;
+    const base = components.find(component => component.frequency === config.frequency) || components[0];
+    if (!input) {
+      $('#filter-insight-title').textContent = 'No hay señal de entrada.';
+      $('#filter-insight-text').textContent = 'Aumenta la amplitud de al menos un tono para observar la respuesta del filtro.';
+    } else if (!output) {
+      $('#filter-insight-title').textContent = 'El filtro elimina la señal a esta frecuencia.';
+      $('#filter-insight-text').textContent = `La entrada tiene ${format(input.inputAmplitude)} V a ${hz(input.frequency)}, pero la salida ideal es 0 V. No hay una frecuencia dominante de salida.`;
+    } else if (config.waveform === 'mix' && input.frequency !== output.frequency) {
+      const other = components.find(component => component.frequency === input.frequency);
+      $('#filter-insight-title').textContent = 'La frecuencia dominante cambia.';
+      $('#filter-insight-text').textContent = `La entrada domina en ${hz(input.frequency)} (${format(input.inputAmplitude)} V); la salida domina en ${hz(output.frequency)} (${format(output.outputAmplitude)} V). El tono de ${hz(input.frequency)} queda en ${format(other.outputAmplitude)} V (${signed(other.gainDb)} dB).`;
+    } else if (config.waveform === 'sine') {
+      $('#filter-insight-title').textContent = `La frecuencia se mantiene en ${hz(config.frequency)}.`;
+      $('#filter-insight-text').textContent = `La amplitud cambia de ${format(base.inputAmplitude)} V a ${format(base.outputAmplitude)} V (${signed(base.gainDb)} dB) y la fase se desplaza ${signed(base.phaseShift)}°. Un filtro lineal no cambia la frecuencia de una senoide pura.`;
+    } else {
+      $('#filter-insight-title').textContent = filter.kind === 'lowpass' ? 'El filtro favorece las frecuencias bajas.' : filter.kind === 'highpass' ? 'El filtro favorece las frecuencias altas.' : filter.kind === 'bandpass' ? 'El filtro favorece la banda alrededor de f₀.' : 'El filtro rechaza una banda alrededor de f₀.';
+      $('#filter-insight-text').textContent = `La componente dominante de entrada está en ${hz(input.frequency)} y la de salida en ${hz(output.frequency)}. Cada armónico se multiplica por |H(f)| y se desplaza según su fase.`;
+    }
+  }
+
+  function updateTable() {
+    const components = F.outputComponents(config);
+    const body = $('#filter-components-body');
+    body.replaceChildren();
+    const shown = showAllComponents ? components : components.slice(0, 4);
+    const dominant = F.dominant(components, 'outputAmplitude');
+    shown.forEach(component => {
+      const row = document.createElement('tr');
+      if (dominant && component.frequency === dominant.frequency) row.classList.add('dominant');
+      const values = [hz(component.frequency), `${format(component.inputAmplitude)} V`, `${format(component.outputAmplitude)} V`, `${signed(component.gainDb)} dB`, `${signed(component.phaseShift)}°`];
+      values.forEach(value => { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); });
+      body.append(row);
+    });
+    if (!shown.length) { const row = document.createElement('tr'); const cell = document.createElement('td'); cell.colSpan = 5; cell.textContent = 'Sin componentes: aumenta la amplitud.'; row.append(cell); body.append(row); }
+    const button = $('#filter-show-components');
+    button.hidden = components.length <= 4;
+    button.textContent = showAllComponents ? 'Ver menos' : `Ver todos (${components.length})`;
+  }
+
+  function canvasSetup(canvas, ctx) {
+    if (!ctx || !canvas.clientWidth || !canvas.clientHeight) return null;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+      canvas.width = Math.round(rect.width * dpr); canvas.height = Math.round(rect.height * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, rect.width, rect.height);
+    return { width: rect.width, height: rect.height, left: 42, right: rect.width - 13, top: 14, bottom: rect.height - 28 };
+  }
+
+  function niceMax(value, minimum = 1) {
+    if (value <= minimum) return minimum;
+    const exponent = 10 ** Math.floor(Math.log10(value));
+    const fraction = value / exponent;
+    return (fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 2.5 ? 2.5 : fraction <= 5 ? 5 : 10) * exponent;
+  }
+
+  function logRange(components) {
+    const frequencies = components.map(component => component.frequency);
+    const min = Math.min(20, config.cutoff / 10, ...frequencies.map(f => f / 2));
+    const max = Math.max(5000, config.cutoff * 10, ...frequencies.map(f => f * 1.3));
+    return { min: Math.max(1, min), max: Math.min(200000, max) };
+  }
+
+  function logTicks(min, max) { return [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000].filter(value => value >= min && value <= max); }
+
+  function drawGrid(ctx, geometry, yTicks, xTicks, getX, getY, formatY, formatX) {
+    const { left, right, top, bottom } = geometry;
+    ctx.font = '9px Inter, sans-serif'; ctx.lineWidth = 1; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    yTicks.forEach(value => { const y = getY(value); ctx.beginPath(); ctx.strokeStyle = value === 0 ? '#506889' : '#263952'; ctx.setLineDash(value === 0 ? [4, 4] : [2, 4]); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke(); ctx.fillStyle = '#748eb1'; ctx.fillText(formatY(value), left - 7, y); });
+    ctx.setLineDash([2, 4]); ctx.strokeStyle = '#253750';
+    xTicks.forEach(value => { const x = getX(value); ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke(); ctx.fillStyle = '#748eb1'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(formatX(value), x, bottom + 7); });
+    ctx.setLineDash([]);
+  }
+
+  function drawSignal() {
+    const geometry = canvasSetup(signalCanvas, signalCtx);
+    if (!geometry) return;
+    const { width, height, left, right, top, bottom } = geometry;
+    const components = F.outputComponents(config);
+    if (signalMode === 'time') drawTime(geometry, components); else drawSpectrum(geometry, components);
+    $('#filter-chart-caption').textContent = signalMode === 'time' ? 'Tiempo · 3 ciclos de la frecuencia base' : 'Espectro · amplitud por frecuencia';
+    signalCanvas.setAttribute('aria-label', signalMode === 'time' ? 'Señales de entrada y salida frente al tiempo, en voltios y milisegundos' : 'Espectro de entrada y salida, amplitud en voltios frente a frecuencia en hercios');
+  }
+
+  function drawTime(geometry, components) {
+    const ctx = signalCtx, { left, right, top, bottom } = geometry;
+    const duration = 3 / config.frequency;
+    let max = 0;
+    const count = sampleCount(components);
+    for (let i = 0; i <= count; i++) { const t = duration * i / count; max = Math.max(max, Math.abs(F.sample(components, t, false)), Math.abs(F.sample(components, t, true))); }
+    max = niceMax(max * 1.15, 0.5);
+    const getX = time => left + time / duration * (right - left);
+    const getY = value => bottom - (value + max) / (2 * max) * (bottom - top);
+    drawGrid(ctx, geometry, [-max, -max / 2, 0, max / 2, max], [0, duration / 4, duration / 2, duration * 3 / 4, duration], getX, getY, value => compact(value, 2), value => compact(value * 1000, 1));
+    ctx.fillStyle = '#7f9bbe'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText('V', 0, top + 1); ctx.textAlign = 'right'; ctx.fillText('t (ms)', right, top + 1);
+    function line(output) {
+      ctx.beginPath();
+      const count = sampleCount(components);
+    for (let i = 0; i <= count; i++) { const t = duration * i / count; const y = getY(F.sample(components, t, output)); const x = getX(t); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+      ctx.strokeStyle = output ? '#63e8c3' : '#75a7ff'; ctx.lineWidth = output ? 2 : 1.6; ctx.setLineDash(output ? [] : [5, 4]); ctx.stroke(); ctx.setLineDash([]);
+    }
+    line(false); line(true);
+    signalGeometry = { ...geometry, duration, getX, getY, components };
+  }
+
+  function drawSpectrum(geometry, components) {
+    const ctx = signalCtx, { left, right, top, bottom } = geometry;
+    const range = logRange(components);
+    const max = niceMax(Math.max(0, ...components.map(c => Math.max(c.inputAmplitude, c.outputAmplitude))) * 1.15, 0.5);
+    const getX = frequency => left + (Math.log10(frequency) - Math.log10(range.min)) / (Math.log10(range.max) - Math.log10(range.min)) * (right - left);
+    const getY = value => bottom - value / max * (bottom - top);
+    drawGrid(ctx, geometry, [0, max / 4, max / 2, max * 3 / 4, max], logTicks(range.min, range.max), getX, getY, value => compact(value, 2), value => value >= 1000 ? `${compact(value / 1000)}k` : String(value));
+    ctx.fillStyle = '#7f9bbe'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText('V', 0, top + 1); ctx.textAlign = 'right'; ctx.fillText('f (Hz)', right, top + 1);
+    const bar = Math.max(3, Math.min(11, (right - left) / (components.length * 5 || 1)));
+    components.forEach(component => {
+      const x = getX(component.frequency);
+      ctx.fillStyle = '#75a7ff'; ctx.globalAlpha = .72; ctx.fillRect(x - bar - 1, getY(component.inputAmplitude), bar, bottom - getY(component.inputAmplitude));
+      ctx.fillStyle = '#63e8c3'; ctx.globalAlpha = .95; ctx.fillRect(x + 1, getY(component.outputAmplitude), bar, bottom - getY(component.outputAmplitude)); ctx.globalAlpha = 1;
+    });
+    signalGeometry = null;
+  }
+
+  function drawResponse() {
+    const geometry = canvasSetup(responseCanvas, responseCtx);
+    if (!geometry) return;
+    const ctx = responseCtx, { left, right, top, bottom } = geometry;
+    const components = F.outputComponents(config);
+    const range = logRange(components);
+    const getX = frequency => left + (Math.log10(frequency) - Math.log10(range.min)) / (Math.log10(range.max) - Math.log10(range.min)) * (right - left);
+    const gainDb = info().gain ? F.decibels(config.gain) : 0;
+    const yMin = responseMode === 'magnitude' ? -60 : -180;
+    const yMax = responseMode === 'magnitude' ? Math.max(10, Math.ceil((gainDb + 5) / 10) * 10) : 180;
+    const getY = value => bottom - (value - yMin) / (yMax - yMin) * (bottom - top);
+    const yTicks = responseMode === 'magnitude' ? [-60, -40, -20, 0, yMax] : [-180, -90, 0, 90, 180];
+    drawGrid(ctx, geometry, yTicks, logTicks(range.min, range.max), getX, getY, value => String(value), value => value >= 1000 ? `${compact(value / 1000)}k` : String(value));
+    ctx.fillStyle = '#7f9bbe'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(responseMode === 'magnitude' ? 'dB' : '°', 0, top + 1); ctx.textAlign = 'right'; ctx.fillText('f (Hz)', right, top + 1);
+    if (responseMode === 'magnitude') {
+      const reference = gainDb - 3;
+      if (reference >= yMin && reference <= yMax) { ctx.beginPath(); ctx.strokeStyle = '#536b8b'; ctx.setLineDash([4, 4]); ctx.moveTo(left, getY(reference)); ctx.lineTo(right, getY(reference)); ctx.stroke(); ctx.setLineDash([]); }
+    }
+    const cutoffX = getX(config.cutoff);
+    ctx.beginPath(); ctx.strokeStyle = '#6d8bb3'; ctx.setLineDash([3, 4]); ctx.moveTo(cutoffX, top); ctx.lineTo(cutoffX, bottom); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath();
+    for (let i = 0; i <= 500; i++) {
+      const f = range.min * (range.max / range.min) ** (i / 500);
+      const result = F.response(config.filter, f, config);
+      const value = responseMode === 'magnitude' ? Math.max(-60, result.db) : result.phase;
+      const x = getX(f), y = getY(value);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = responseMode === 'magnitude' ? '#aa99ff' : '#75a7ff'; ctx.lineWidth = 2; ctx.stroke();
+    components.slice(0, 4).forEach(component => {
+      const result = F.response(config.filter, component.frequency, config);
+      const value = responseMode === 'magnitude' ? Math.max(-60, result.db) : result.phase;
+      const x = getX(component.frequency), y = getY(value);
+      ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fillStyle = '#63e8c3'; ctx.fill();
+    });
+    $('#filter-response-legend').textContent = responseMode === 'magnitude' ? '|H(f)| en dB' : 'Fase φ(f)';
+    responseCanvas.setAttribute('aria-label', responseMode === 'magnitude' ? 'Respuesta en frecuencia del filtro, magnitud en decibeles' : 'Respuesta en frecuencia del filtro, fase en grados');
+  }
+
+  function render() {
+    updateControls(); updateMetrics(); updateCircuit(); updateTable();
+    if (!$('#filters-module').hidden) { drawSignal(); drawResponse(); }
+  }
+
+  function exportData() {
+    const components = F.outputComponents(config);
+    const duration = 3 / config.frequency;
+    const rows = ['tiempo_s,entrada_V,salida_V'];
+    const count = sampleCount(components);
+    for (let i = 0; i <= count; i++) { const t = duration * i / count; rows.push([t, F.sample(components, t, false), F.sample(components, t, true)].map(value => Number(value.toFixed(6))).join(',')); }
+    const blob = new Blob([`${rows.join('\n')}\n`], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'oscila-filtro.csv'; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 500); notify('Datos del filtro exportados en CSV.');
+  }
+
+  $('#filter-waveform').addEventListener('change', event => { config.waveform = event.target.value; showAllComponents = false; render(); });
+  $$('[data-filter-category]').forEach(button => button.addEventListener('click', () => { config.category = button.dataset.filterCategory; updateOptions(); render(); }));
+  $('#filter-select').addEventListener('change', event => { config.filter = event.target.value; render(); });
+  ['frequency', 'amplitude', 'cutoff', 'q', 'gain'].forEach(key => {
+    $(`#filter-${key}-range`).addEventListener('input', event => setConfig(key, Number(event.target.value)));
+    $(`#filter-${key}`).addEventListener('change', event => { const value = event.target.value.trim() === '' ? config[key] : Number(event.target.value); setConfig(key, value); event.target.value = key === 'q' ? format(config[key], 3) : compact(config[key], 2); });
+    $(`#filter-${key}`).addEventListener('keydown', event => { if (event.key === 'Enter') event.target.blur(); });
+  });
+  ['secondFrequency', 'secondAmplitude'].forEach(key => {
+    const id = key === 'secondFrequency' ? 'filter-second-frequency' : 'filter-second-amplitude';
+    $(`#${id}`).addEventListener('change', event => { const value = event.target.value.trim() === '' ? config[key] : Number(event.target.value); setConfig(key, value); event.target.value = compact(config[key], key === 'secondFrequency' ? 0 : 2); });
+  });
+  $$('[data-filter-chart]').forEach(button => button.addEventListener('click', () => {
+    signalMode = button.dataset.filterChart;
+    $$('[data-filter-chart]').forEach(tab => { const active = tab === button; tab.classList.toggle('active', active); tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1; });
+    tooltip.hidden = true; drawSignal();
+  }));
+  $$('[data-filter-response]').forEach(button => button.addEventListener('click', () => {
+    responseMode = button.dataset.filterResponse;
+    $$('[data-filter-response]').forEach(tab => { const active = tab === button; tab.classList.toggle('active', active); tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1; });
+    drawResponse();
+  }));
+  ['[data-filter-chart]', '[data-filter-response]'].forEach(selector => {
+    const tabs = $$(selector);
+    tabs.forEach((button, index) => { button.tabIndex = index === 0 ? 0 : -1; button.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[next].click(); tabs[next].focus();
+    }); });
+  });
+  $('#filter-show-components').addEventListener('click', () => { showAllComponents = !showAllComponents; updateTable(); });
+  $('#filter-apply').addEventListener('click', () => { render(); $('.filter-signal-panel').classList.add('filter-applied'); clearTimeout(applyTimer); applyTimer = setTimeout(() => $('.filter-signal-panel').classList.remove('filter-applied'), 350); notify(`Filtro aplicado: ${info().name}.`); });
+  $('#filter-reset').addEventListener('click', () => { Object.assign(config, F.DEFAULTS); signalMode = 'time'; responseMode = 'magnitude'; showAllComponents = false; $$('[data-filter-chart]').forEach(button => { const active = button.dataset.filterChart === 'time'; button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active)); button.tabIndex = active ? 0 : -1; }); $$('[data-filter-response]').forEach(button => { const active = button.dataset.filterResponse === 'magnitude'; button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active)); button.tabIndex = active ? 0 : -1; }); render(); notify('Señal y filtro restablecidos.'); });
+  $('#filter-export').addEventListener('click', exportData);
+  signalCanvas.addEventListener('pointermove', event => {
+    if (signalMode !== 'time' || !signalGeometry) return;
+    const rect = signalCanvas.getBoundingClientRect(); const x = event.clientX - rect.left;
+    if (x < signalGeometry.left || x > signalGeometry.right) { tooltip.hidden = true; return; }
+    const t = (x - signalGeometry.left) / (signalGeometry.right - signalGeometry.left) * signalGeometry.duration;
+    tooltip.textContent = `t = ${format(t * 1000, 2)} ms · entrada ${format(F.sample(signalGeometry.components, t, false))} V · salida ${format(F.sample(signalGeometry.components, t, true))} V`;
+    tooltip.hidden = false; tooltip.style.left = `${F.clamp(x + 8, 2, rect.width - tooltip.offsetWidth - 4)}px`; tooltip.style.top = '8px';
+  });
+  signalCanvas.addEventListener('pointerleave', () => { tooltip.hidden = true; });
+  window.addEventListener('oscila:module', event => { if (event.detail.module === 'filters') requestAnimationFrame(render); });
+  if (typeof ResizeObserver !== 'undefined') { const observer = new ResizeObserver(() => { if (!$('#filters-module').hidden) { drawSignal(); drawResponse(); } }); observer.observe(signalCanvas.parentElement); observer.observe(responseCanvas.parentElement); }
+  else window.addEventListener('resize', () => { if (!$('#filters-module').hidden) { drawSignal(); drawResponse(); } });
+  window.OscilaFiltersUI = { render, reset: () => $('#filter-reset').click() };
+  render();
+})();
+
+;
 (() => {
   'use strict';
   const P = window.OscilaPhysics;
@@ -310,6 +915,7 @@
   let pulseTimer = 0;
   let chartGeometry = null;
   let chartHover = null;
+  let currentModule = 'mechanics';
 
   function format(value, digits = 2) {
     if (value === null || !Number.isFinite(value)) return '—';
@@ -604,7 +1210,7 @@
 
   function selectChart(mode) {
     chartMode = mode;
-    $$('.chart-tab').forEach(button => {
+    $$('[data-chart]').forEach(button => {
       const active = button.dataset.chart === mode;
       button.classList.toggle('active', active);
       button.setAttribute('aria-selected', String(active));
@@ -782,8 +1388,8 @@
     notify(`Masa soltada desde ${signed(state.x)} m.`);
   }
 
-  function openGuide() { $('#guide-dialog').showModal(); closeSidebar(); }
-  function closeGuide() { $('#guide-dialog').close(); }
+  function openGuide() { (currentModule === 'filters' ? $('#filter-guide-dialog') : $('#guide-dialog')).showModal(); closeSidebar(); }
+  function closeGuide() { if ($('#guide-dialog').open) $('#guide-dialog').close(); if ($('#filter-guide-dialog').open) $('#filter-guide-dialog').close(); }
   function closeSidebar() {
     $('#sidebar').classList.remove('open');
     syncSidebarInert();
@@ -798,11 +1404,50 @@
   }
 
   function setActiveNav(id) {
+    const normalized = id === 'filtros-teoria' ? 'ecuaciones' : id === 'filtros-historia' ? 'historia' : id;
     $$('.main-nav [data-nav]').forEach(link => {
-      const active = link.dataset.nav === id;
+      const active = link.dataset.nav === normalized;
       link.classList.toggle('active', active);
       if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
     });
+  }
+
+  function showModule(module, options = {}) {
+    currentModule = module === 'filters' ? 'filters' : 'mechanics';
+    const filters = currentModule === 'filters';
+    $('#mechanics-module').hidden = filters;
+    $('#filters-module').hidden = !filters;
+    document.body.dataset.module = currentModule;
+    $$('[data-module-tab]').forEach(tab => {
+      const active = tab.dataset.moduleTab === currentModule;
+      tab.classList.toggle('active', active); tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
+    });
+    $('#breadcrumb-module').textContent = filters ? 'Laboratorio 02' : 'Laboratorio 01';
+    $('#topic-number').textContent = filters ? '02' : '01';
+    $('#topic-title').textContent = filters ? 'Filtros activos y pasivos' : 'Movimiento mecánico';
+    $('#topic-detail').textContent = filters ? 'RC · RLC · Sallen-Key' : 'Masa · Resorte · Amortiguador';
+    $('#nav-equations').href = filters ? '#filtros-teoria' : '#ecuaciones';
+    $('#nav-equations-label').textContent = filters ? 'Teoría de filtros' : 'Ecuaciones';
+    $('#nav-history').href = filters ? '#filtros-historia' : '#historia';
+    setActiveNav(filters ? 'filtros' : 'laboratorio');
+    if (options.hash !== false) {
+      const hash = filters ? '#filtros' : '#laboratorio';
+      if (window.location.hash !== hash) window.history.replaceState(null, '', hash);
+    }
+    if (options.scroll !== false) window.scrollTo({ top: 0, behavior: 'instant' });
+    window.dispatchEvent(new CustomEvent('oscila:module', { detail: { module: currentModule } }));
+    if (!filters) requestAnimationFrame(drawChart);
+  }
+
+  function routeFromHash() {
+    const id = window.location.hash.slice(1);
+    if (id === 'filtros' || id.startsWith('filtros-')) {
+      showModule('filters', { hash: false, scroll: false });
+      if (id !== 'filtros') { setActiveNav(id); requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })); }
+    } else if (id === 'laboratorio' || id === 'ecuaciones' || id === 'historia' || !id) {
+      showModule('mechanics', { hash: false, scroll: false });
+      if (id) setActiveNav(id);
+    }
   }
 
   ['mass', 'spring', 'damper', 'impulse'].forEach(name => {
@@ -820,12 +1465,12 @@
     changeConfiguration(key, config[key] + Number(button.dataset.step), true);
   }));
   $$('.preset').forEach(button => button.addEventListener('click', () => applyPreset(button.dataset.preset)));
-  $$('.chart-tab').forEach(button => {
+  $$('[data-chart]').forEach(button => {
     button.addEventListener('click', () => selectChart(button.dataset.chart));
     button.addEventListener('keydown', event => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
-      const tabs = $$('.chart-tab');
+      const tabs = $$('[data-chart]');
       const index = tabs.indexOf(button);
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
       selectChart(tabs[next].dataset.chart); tabs[next].focus();
@@ -868,6 +1513,9 @@
   $('#close-guide').addEventListener('click', closeGuide);
   $('#guide-done').addEventListener('click', closeGuide);
   $('#guide-dialog').addEventListener('click', event => { if (event.target === $('#guide-dialog')) closeGuide(); });
+  $('#close-filter-guide').addEventListener('click', closeGuide);
+  $('#filter-guide-done').addEventListener('click', closeGuide);
+  $('#filter-guide-dialog').addEventListener('click', event => { if (event.target === $('#filter-guide-dialog')) closeGuide(); });
   $('#menu-toggle').addEventListener('click', () => {
     const open = $('#sidebar').classList.toggle('open');
     syncSidebarInert();
@@ -878,10 +1526,28 @@
   });
   $('#sidebar-backdrop').addEventListener('click', closeSidebar);
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSidebar(); });
-  $$('.sidebar a[href^="#"]').forEach(link => link.addEventListener('click', () => { setActiveNav(link.dataset.nav || 'laboratorio'); closeSidebar(); }));
+  $$('.sidebar a[href^="#"]').forEach(link => link.addEventListener('click', event => {
+    const id = link.getAttribute('href').slice(1);
+    if (link.dataset.moduleLink) { event.preventDefault(); showModule(link.dataset.moduleLink); }
+    else if (id === 'laboratorio') { event.preventDefault(); showModule('mechanics'); }
+    else { setActiveNav(id); }
+    closeSidebar();
+  }));
+  $$('[data-module-tab]').forEach(button => {
+    button.addEventListener('click', () => showModule(button.dataset.moduleTab));
+    button.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const tabs = $$('[data-module-tab]'); const index = tabs.indexOf(button);
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      showModule(tabs[next].dataset.moduleTab); tabs[next].focus();
+    });
+  });
   $$('a[href="#ecuaciones"]').forEach(link => link.addEventListener('click', () => setActiveNav('ecuaciones')));
-  $$('.page-footer a').forEach(link => link.addEventListener('click', () => setActiveNav('laboratorio')));
-  if (window.location.hash) setActiveNav(window.location.hash.slice(1));
+  $$('a[href="#filtros-teoria"]').forEach(link => link.addEventListener('click', () => setActiveNav('filtros-teoria')));
+  $$('.page-footer a').forEach(link => link.addEventListener('click', event => { if (link.getAttribute('href') === '#laboratorio') { event.preventDefault(); showModule('mechanics'); } else if (link.getAttribute('href') === '#filtros') { event.preventDefault(); showModule('filters'); } }));
+  window.addEventListener('hashchange', routeFromHash);
+  routeFromHash();
   syncSidebarInert();
   window.addEventListener('resize', syncSidebarInert);
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(drawChart).observe(canvas.parentElement);
@@ -892,7 +1558,7 @@
     if (!lastFrame) lastFrame = timestamp;
     const elapsed = Math.min((timestamp - lastFrame) / 1000, 0.06);
     lastFrame = timestamp;
-    if (running && !dragging && !document.hidden) {
+    if (running && !dragging && !document.hidden && currentModule === 'mechanics') {
       let remaining = elapsed * speed;
       while (remaining > 1e-8) {
         const dt = Math.min(1 / 240, remaining);
@@ -902,7 +1568,7 @@
         if (sampleClock >= 1 / 30 - 1e-8) { record(); sampleClock = 0; }
       }
     }
-    if (timestamp - lastPaint > 28) {
+    if (timestamp - lastPaint > 28 && currentModule === 'mechanics') {
       updateScene();
       updateLiveStatus();
       drawChart();
